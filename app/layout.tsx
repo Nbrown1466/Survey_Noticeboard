@@ -3,9 +3,9 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "Agenda CSMV | Música en València",
+  title: "Gig Board València | Bolos de estudiantes",
   description:
-    "Agenda de conciertos del alumnado del CSMV y de la comunidad musical de València.",
+    "Bolos, recitales y proyectos musicales organizados por estudiantes en València.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

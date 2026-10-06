@@ -1,6 +1,6 @@
 import { EventsPortal } from "./events-portal";
-import { curatedEvents } from "@/lib/events";
+import { cityListings } from "@/lib/events-v2";
 
 export default function Home() {
-  return <EventsPortal initialEvents={curatedEvents} />;
+  return <EventsPortal initialEvents={cityListings} />;
 }

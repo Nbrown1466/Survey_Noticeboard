@@ -12,7 +12,12 @@ export const eventSubmissions = sqliteTable(
     venue: text("venue").notNull(),
     city: text("city").notNull().default("València"),
     genre: text("genre").notNull(),
+    tags: text("tags").notNull().default("[]"),
     eventUrl: text("event_url"),
+    thumbnailType: text("thumbnail_type", { enum: ["preset", "custom"] })
+      .notNull()
+      .default("preset"),
+    thumbnailValue: text("thumbnail_value").notNull().default("thumb-01"),
     submitterName: text("submitter_name").notNull(),
     submitterEmail: text("submitter_email").notNull(),
     status: text("status", { enum: ["pending", "approved", "rejected"] })

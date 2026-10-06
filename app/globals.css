@@ -51,29 +51,29 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #151515;
+  --background: #fff8e8;
+  --foreground: #0a0a0a;
   --card: #ffffff;
-  --card-foreground: #151515;
+  --card-foreground: #0a0a0a;
   --popover: #ffffff;
   --popover-foreground: #151515;
-  --primary: #050505;
+  --primary: #0a0a0a;
   --primary-foreground: #ffffff;
-  --secondary: #f7a812;
-  --secondary-foreground: #050505;
-  --muted: #efefed;
-  --muted-foreground: #625f59;
-  --accent: #f7a812;
-  --accent-foreground: #050505;
-  --destructive: #a31e1e;
-  --border: #d4d0c8;
-  --input: #bcb7ad;
-  --ring: #c17c00;
-  --chart-1: #f7a812;
-  --chart-2: #151515;
-  --chart-3: #a31e1e;
-  --chart-4: #82745f;
-  --chart-5: #f1cf87;
+  --secondary: #f5bd24;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f0eadb;
+  --muted-foreground: #5f594f;
+  --accent: #b9f227;
+  --accent-foreground: #0a0a0a;
+  --destructive: #c42945;
+  --border: #0a0a0a;
+  --input: #6f695e;
+  --ring: #4f6dff;
+  --chart-1: #f5bd24;
+  --chart-2: #4f6dff;
+  --chart-3: #ff5b72;
+  --chart-4: #b9f227;
+  --chart-5: #9a69ff;
   --radius: 0rem;
   --sidebar: #050505;
   --sidebar-foreground: #ffffff;
@@ -138,6 +138,27 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+.board-grid {
+  background-color: #fff8e8;
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.poster-shadow {
+  box-shadow: 8px 8px 0 #0a0a0a;
+}
+
+.poster-shadow-sm {
+  box-shadow: 4px 4px 0 #0a0a0a;
+}
+
+.paper-noise {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.12) 0.7px, transparent 0.7px);
+  background-size: 5px 5px;
 }
 
 button,

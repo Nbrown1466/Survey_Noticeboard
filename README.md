@@ -1,3 +1,19 @@
+# Gig Board València
+
+Un tablón cronológico para bolos, recitales, jams y proyectos musicales de estudiantes. Las propuestas pasan por revisión antes de aparecer en la página pública.
+
+## Datos y carteles
+
+- `DB` (Cloudflare D1) guarda propuestas, estado de revisión, etiquetas y metadatos del cartel.
+- `BUCKET` (Cloudflare R2) guarda únicamente los carteles personalizados.
+- Se aceptan JPG, PNG y WebP de hasta 5 MB. El servidor comprueba tamaño, MIME y firma del archivo.
+- Los carteles pendientes o rechazados no están disponibles públicamente.
+- `public/thumbnails/thumb-01.png` a `thumb-10.png` forman el catálogo de diez carteles genéricos.
+
+La página de revisión requiere inicio de sesión con ChatGPT. Para ampliar el acceso fuera del propietario del Site, configura primero una política de acceso o una lista explícita de revisores en servidor.
+
+---
+
 # vinext-starter
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.

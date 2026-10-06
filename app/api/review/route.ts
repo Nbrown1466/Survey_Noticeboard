@@ -1,4 +1,4 @@
-import { desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { getDb } from "@/db";
 import { eventSubmissions } from "@/db/schema";
@@ -27,7 +27,7 @@ export async function GET() {
       .from(eventSubmissions)
       .orderBy(desc(eventSubmissions.createdAt), desc(eventSubmissions.id))
       .limit(100);
-    return Response.json({ submissions: rows });
+    return Response.json({ submissions: rows.map(safeSubmission) });
   } catch (error) {
     console.error("Unable to load moderation queue", error);
     return Response.json(
@@ -50,13 +50,13 @@ export async function PATCH(request: Request) {
     const [updated] = await getDb()
       .update(eventSubmissions)
       .set({ status: result.data.status, reviewedAt: sql`CURRENT_TIMESTAMP` })
-      .where(eq(eventSubmissions.id, result.data.id))
+      .where(and(eq(eventSubmissions.id, result.data.id), eq(eventSubmissions.status, "pending")))
       .returning();
 
     if (!updated) {
-      return Response.json({ error: "No se ha encontrado la propuesta." }, { status: 404 });
+      return Response.json({ error: "La propuesta ya se ha revisado o no existe." }, { status: 409 });
     }
-    return Response.json({ submission: updated });
+    return Response.json({ submission: safeSubmission(updated) });
   } catch (error) {
     console.error("Unable to update moderation queue", error);
     return Response.json(
@@ -64,4 +64,11 @@ export async function PATCH(request: Request) {
       { status: 503 },
     );
   }
+}
+
+function safeSubmission<T extends { thumbnailType: "preset" | "custom"; thumbnailValue: string }>(row: T) {
+  return {
+    ...row,
+    thumbnailValue: row.thumbnailType === "custom" ? "" : row.thumbnailValue,
+  };
 }

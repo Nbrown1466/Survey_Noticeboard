@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { tagOptions, thumbnailPresets } from "@/lib/events-v2";
 
 const optionalUrl = z
   .string()
@@ -15,7 +16,12 @@ export const eventSubmissionSchema = z.object({
   time: z.string().regex(/^\d{2}:\d{2}$/),
   venue: z.string().trim().min(2).max(120),
   city: z.string().trim().min(2).max(80).default("València"),
-  genre: z.enum(["Jazz", "Clásica", "Pop", "CSMV", "Otros"]),
+  genre: z.string().trim().min(2).max(40),
+  tags: z.array(z.enum(tagOptions)).max(5).default([]),
+  thumbnailPreset: z.enum(thumbnailPresets.map((preset) => preset.id) as [
+    (typeof thumbnailPresets)[number]["id"],
+    ...(typeof thumbnailPresets)[number]["id"][],
+  ]).default("thumb-01"),
   url: optionalUrl.optional().default(""),
   submitterName: z.string().trim().min(2).max(100),
   submitterEmail: z.string().trim().email().max(160),
