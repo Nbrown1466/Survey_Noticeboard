@@ -147,7 +147,7 @@ export function SurveyResponses() {
       ...columns.map((column) => response.answers[column]),
     ]);
     downloadFile(
-      `csmv-notice-board-survey-raw-${new Date().toISOString().slice(0, 10)}.csv`,
+      `agenda-survey-raw-${new Date().toISOString().slice(0, 10)}.csv`,
       [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n"),
     );
   }
@@ -162,7 +162,7 @@ export function SurveyResponses() {
       tester.updatedAt,
     ]);
     downloadFile(
-      `csmv-notice-board-testers-${new Date().toISOString().slice(0, 10)}.csv`,
+      `agenda-testers-${new Date().toISOString().slice(0, 10)}.csv`,
       [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n"),
     );
   }
@@ -273,7 +273,7 @@ export function SurveyResponses() {
             <div className="mt-12">
               <h3 className="text-2xl font-black uppercase tracking-[-0.035em]">Lista separada de voluntarios</h3>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-black/60">
-                Utiliza estos correos únicamente para invitar a pruebas de CSMV Notice Board, tal como se explica en el consentimiento de la encuesta.
+                Utiliza estos correos únicamente para invitar a pruebas de Agenda, tal como se explica en el consentimiento de la encuesta.
               </p>
               {testers.length === 0 ? (
                 <div className="mt-5 border-2 border-black bg-white p-7 text-black/55">Todavía no hay voluntarios.</div>

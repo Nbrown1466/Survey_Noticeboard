@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>CSMV Notice Board | Datos de la encuesta</title>
+    <title>Agenda | Datos de la encuesta</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>
       @font-face { font-family: Poppins; src: url("/fonts/poppins-400.ttf"); font-weight: 400; }
@@ -52,7 +52,7 @@
     </style>
   </head>
   <body>
-    <header><div><strong>CSMV Notice Board</strong><a href="/">Volver a la encuesta</a></div></header>
+    <header><div><strong>Agenda</strong><a href="/encuesta">Volver a la encuesta</a></div></header>
     <main>
       <p>Vista para el equipo de revisión</p>
       <h1>Datos de la encuesta</h1>
@@ -98,6 +98,14 @@
         let responses = [];
         let testers = [];
 
+        async function readBody(result) {
+          try {
+            return await result.json();
+          } catch {
+            return { error: `El servidor no ha respondido correctamente (error ${result.status}). Inténtalo de nuevo más tarde.` };
+          }
+        }
+
         async function loadData(key) {
           accessError.hidden = true;
           dashboardError.hidden = true;
@@ -106,8 +114,8 @@
             fetch("/api/survey", { headers, cache: "no-store" }),
             fetch("/api/survey/testers", { headers, cache: "no-store" }),
           ]);
-          const responseBody = await responseResult.json();
-          const testerBody = await testerResult.json();
+          const responseBody = await readBody(responseResult);
+          const testerBody = await readBody(testerResult);
           if (!responseResult.ok) throw new Error(responseBody.error || "No se han podido cargar las respuestas.");
           if (!testerResult.ok) throw new Error(testerBody.error || "No se han podido cargar los contactos.");
           responses = responseBody.responses || [];

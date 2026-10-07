@@ -1,4 +1,4 @@
-import { env } from "cloudflare:workers";
+import { del, put } from "@vercel/blob";
 import { and, asc, eq, gte } from "drizzle-orm";
 import { getDb } from "@/db";
 import { eventSubmissions } from "@/db/schema";
@@ -15,7 +15,7 @@ const allowedImageTypes = new Map([
 
 function storageMessage(error: unknown) {
   const message = error instanceof Error ? error.message : "Error desconocido";
-  return message.includes("no such table")
+  return message.includes("does not exist")
     ? "La cartelera todavía se está preparando. Inténtalo de nuevo en unos minutos."
     : "No hemos podido guardar el bolo. Inténtalo de nuevo.";
 }
@@ -32,7 +32,7 @@ function parseStoredTags(value: string): EventTag[] {
 export async function GET() {
   try {
     const today = currentValenciaDate();
-    const rows = await getDb()
+    const rows = await (await getDb())
       .select()
       .from(eventSubmissions)
       .where(and(eq(eventSubmissions.status, "approved"), gte(eventSubmissions.eventDate, today)))
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
       if (thumbnailFile.size > MAX_THUMBNAIL_BYTES) {
         return Response.json({ error: "La imagen no puede superar 5 MB." }, { status: 413 });
       }
-      if (!env.BUCKET) {
+      if (!process.env.BLOB_READ_WRITE_TOKEN) {
         return Response.json(
           { error: "La subida de carteles no está disponible ahora mismo." },
           { status: 503 },
@@ -110,18 +110,17 @@ export async function POST(request: Request) {
         return Response.json({ error: "El archivo no coincide con un JPG, PNG o WebP válido." }, { status: 400 });
       }
 
-      uploadedObjectKey = `event-thumbnails/${crypto.randomUUID()}.${extension}`;
-      await env.BUCKET.put(uploadedObjectKey, imageBytes, {
-        httpMetadata: {
-          contentType: thumbnailFile.type,
-          cacheControl: "public, max-age=3600",
-        },
+      const blob = await put(`event-thumbnails/${crypto.randomUUID()}.${extension}`, Buffer.from(imageBytes), {
+        access: "public",
+        addRandomSuffix: true,
+        contentType: thumbnailFile.type,
       });
+      uploadedObjectKey = blob.url;
       thumbnailType = "custom";
       thumbnailValue = uploadedObjectKey;
     }
 
-    const [submission] = await getDb()
+    const [submission] = await (await getDb())
       .insert(eventSubmissions)
       .values({
         title: result.data.title,
@@ -142,8 +141,8 @@ export async function POST(request: Request) {
 
     return Response.json({ submission }, { status: 201 });
   } catch (error) {
-    if (uploadedObjectKey && env.BUCKET) {
-      await env.BUCKET.delete(uploadedObjectKey).catch(() => undefined);
+    if (uploadedObjectKey) {
+      await del(uploadedObjectKey).catch(() => undefined);
     }
     console.error("Unable to save event submission", error);
     return Response.json({ error: storageMessage(error) }, { status: 503 });
@@ -208,3 +207,5 @@ async function readSubmission(request: Request): Promise<{
     thumbnailMode: form.get("thumbnailMode") === "custom" ? "custom" : "preset",
   };
 }
+
+export const dynamic = "force-dynamic";

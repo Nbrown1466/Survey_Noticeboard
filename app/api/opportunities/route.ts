@@ -7,7 +7,7 @@ import { opportunitySubmissionSchema } from "@/lib/opportunity-validation";
 
 function storageMessage(error: unknown) {
   const message = error instanceof Error ? error.message : "Error desconocido";
-  return message.includes("no such table")
+  return message.includes("does not exist")
     ? "El Tablón de músicos todavía se está preparando. Inténtalo de nuevo en unos minutos."
     : "No hemos podido guardar el anuncio. Inténtalo de nuevo.";
 }
@@ -15,7 +15,7 @@ function storageMessage(error: unknown) {
 export async function GET() {
   try {
     const today = currentValenciaDate();
-    const rows = await getDb()
+    const rows = await (await getDb())
       .select({
         id: opportunitySubmissions.id,
         title: opportunitySubmissions.title,
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const [submission] = await getDb()
+    const [submission] = await (await getDb())
       .insert(opportunitySubmissions)
       .values({
         title: result.data.title,
@@ -94,3 +94,5 @@ export async function POST(request: Request) {
     return Response.json({ error: storageMessage(error) }, { status: 503 });
   }
 }
+
+export const dynamic = "force-dynamic";

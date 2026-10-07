@@ -1,14 +1,13 @@
-import { env } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { eventSubmissions } from "@/db/schema";
-import { getChatGPTUser } from "@/app/chatgpt-auth";
+import { isReviewer } from "@/lib/review-auth";
 
 export async function GET(request: Request) {
   const id = Number(new URL(request.url).pathname.split("/").pop());
   if (!Number.isInteger(id) || id < 1) return new Response("Not found", { status: 404 });
 
-  const [submission] = await getDb()
+  const [submission] = await (await getDb())
     .select({
       status: eventSubmissions.status,
       thumbnailType: eventSubmissions.thumbnailType,
@@ -24,17 +23,14 @@ export async function GET(request: Request) {
   if (submission.status === "rejected") {
     return new Response("Not found", { status: 404 });
   }
-  if (submission.status !== "approved" && !(await getChatGPTUser())) {
+  if (submission.status !== "approved" && !(await isReviewer(request))) {
     return new Response("Not found", { status: 404 });
   }
-  if (!env.BUCKET) return new Response("Media unavailable", { status: 503 });
-
-  const object = await env.BUCKET.get(submission.thumbnailValue);
-  if (!object) return new Response("Not found", { status: 404 });
+  const object = await fetch(submission.thumbnailValue, { cache: "no-store" });
+  if (!object.ok || !object.body) return new Response("Not found", { status: 404 });
 
   const headers = new Headers();
-  object.writeHttpMetadata(headers);
-  headers.set("etag", object.httpEtag);
+  headers.set("content-type", object.headers.get("content-type") ?? "application/octet-stream");
   headers.set("x-content-type-options", "nosniff");
   headers.set(
     "cache-control",
@@ -42,3 +38,5 @@ export async function GET(request: Request) {
   );
   return new Response(object.body, { headers });
 }
+
+export const dynamic = "force-dynamic";

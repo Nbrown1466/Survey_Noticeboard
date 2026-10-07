@@ -1,5 +1,3 @@
-import { timingSafeEqual } from "node:crypto";
-import { neon } from "@neondatabase/serverless";
 import { z } from "zod";
 
 const allowedAnswerIds = new Set([
@@ -101,45 +99,6 @@ export const testerPayloadSchema = z
   })
   .strict();
 
-let sqlClient: ReturnType<typeof neon> | null = null;
-let schemaPromise: Promise<void> | null = null;
-
-export function getSql() {
-  const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-  if (!databaseUrl) throw new Error("DATABASE_URL is not configured");
-  sqlClient ??= neon(databaseUrl);
-  return sqlClient;
-}
-
-export function ensureSchema() {
-  schemaPromise ??= (async () => {
-    const sql = getSql();
-    await sql`
-      CREATE TABLE IF NOT EXISTS survey_responses (
-        id BIGSERIAL PRIMARY KEY,
-        submission_token UUID NOT NULL UNIQUE,
-        survey_version INTEGER NOT NULL DEFAULT 1,
-        answers JSONB NOT NULL,
-        other_text JSONB NOT NULL DEFAULT '{}'::jsonb,
-        started_at TEXT,
-        completed_at TEXT NOT NULL,
-        received_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      )
-    `;
-    await sql`
-      CREATE TABLE IF NOT EXISTS survey_testers (
-        id BIGSERIAL PRIMARY KEY,
-        email TEXT NOT NULL UNIQUE,
-        interest TEXT NOT NULL CHECK (interest IN ('yes', 'maybe')),
-        consent_at TEXT NOT NULL,
-        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      )
-    `;
-  })();
-  return schemaPromise;
-}
-
 export function anonymousResponseId(id: number | string | bigint) {
   return `CSMV-${String(id).padStart(6, "0")}`;
 }
@@ -169,20 +128,3 @@ export class RequestError extends Error {
     super(message);
   }
 }
-
-export function requireReviewKey(request: Request) {
-  const expected = process.env.REVIEW_KEY;
-  if (!expected) return json({ error: "El acceso de revisión no está configurado." }, 503);
-  const authorization = request.headers.get("authorization") ?? "";
-  const supplied = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
-  const expectedBuffer = Buffer.from(expected);
-  const suppliedBuffer = Buffer.from(supplied);
-  if (
-    expectedBuffer.length !== suppliedBuffer.length ||
-    !timingSafeEqual(expectedBuffer, suppliedBuffer)
-  ) {
-    return json({ error: "Clave de revisión no válida." }, 401);
-  }
-  return null;
-}
-

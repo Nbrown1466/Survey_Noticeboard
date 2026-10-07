@@ -195,7 +195,7 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
         {
           name: "list_upcoming_student_gigs",
           title: "Consultar próximos bolos",
-          description: "Devuelve las próximas actuaciones del CSMV Notice Board en orden cronológico.",
+          description: "Devuelve las próximas actuaciones de Agenda en orden cronológico.",
           inputSchema: { type: "object", properties: {}, additionalProperties: false },
           annotations: { readOnlyHint: true, untrustedContentHint: true },
           execute: () => ({
@@ -477,7 +477,7 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
         <footer className="border-t-2 border-black bg-black text-white">
           <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-4 py-8 sm:px-7 md:flex-row md:items-center md:justify-between lg:px-10">
             <div>
-              <p className="text-lg font-black uppercase tracking-[-0.03em]">CSMV Notice Board</p>
+              <p className="text-lg font-black uppercase tracking-[-0.03em]">Agenda</p>
               <p className="mt-1 text-sm text-white/55">Actuaciones y oportunidades hechas por el alumnado.</p>
             </div>
             <a className="text-xs font-bold uppercase tracking-[0.08em] text-white/45 hover:text-[#f5bd24]" href="/revision">Acceso de revisión</a>

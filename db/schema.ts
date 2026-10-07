@@ -1,11 +1,11 @@
 import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, pgTable, serial, text } from "drizzle-orm/pg-core";
 import { opportunityCategories } from "@/lib/opportunities";
 
-export const eventSubmissions = sqliteTable(
+export const eventSubmissions = pgTable(
   "event_submissions",
   {
-    id: integer("id").primaryKey({ autoIncrement: true }),
+    id: serial("id").primaryKey(),
     title: text("title").notNull(),
     description: text("description").notNull(),
     eventDate: text("event_date").notNull(),
@@ -24,7 +24,7 @@ export const eventSubmissions = sqliteTable(
     status: text("status", { enum: ["pending", "approved", "rejected"] })
       .notNull()
       .default("pending"),
-    createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+    createdAt: text("created_at").notNull().default(sql`(now() AT TIME ZONE 'utc')::text`),
     reviewedAt: text("reviewed_at"),
   },
   (table) => [
@@ -36,30 +36,10 @@ export const eventSubmissions = sqliteTable(
   ],
 );
 
-export const surveyResponses = sqliteTable("survey_responses", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  submissionToken: text("submission_token").notNull().unique(),
-  surveyVersion: integer("survey_version").notNull().default(1),
-  answers: text("answers").notNull(),
-  otherText: text("other_text").notNull().default("{}"),
-  startedAt: text("started_at"),
-  completedAt: text("completed_at").notNull(),
-  receivedAt: text("received_at").notNull().default(sql`CURRENT_TIMESTAMP`),
-});
-
-export const surveyTesters = sqliteTable("survey_testers", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  email: text("email").notNull().unique(),
-  interest: text("interest", { enum: ["yes", "maybe"] }).notNull(),
-  consentAt: text("consent_at").notNull(),
-  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
-  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
-});
-
-export const opportunitySubmissions = sqliteTable(
+export const opportunitySubmissions = pgTable(
   "opportunity_submissions",
   {
-    id: integer("id").primaryKey({ autoIncrement: true }),
+    id: serial("id").primaryKey(),
     title: text("title").notNull(),
     category: text("category", { enum: opportunityCategories }).notNull(),
     skills: text("skills").notNull().default("[]"),
@@ -74,7 +54,7 @@ export const opportunitySubmissions = sqliteTable(
     status: text("status", { enum: ["pending", "approved", "rejected"] })
       .notNull()
       .default("pending"),
-    createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+    createdAt: text("created_at").notNull().default(sql`(now() AT TIME ZONE 'utc')::text`),
     reviewedAt: text("reviewed_at"),
   },
   (table) => [

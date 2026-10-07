@@ -9,9 +9,9 @@ export function SiteHeader({ current = "board" }: SiteHeaderProps) {
   return (
     <header className="border-b-2 border-black bg-black text-white">
       <div className="mx-auto flex min-h-20 max-w-[1240px] items-center justify-between gap-6 px-4 sm:px-7 lg:px-10">
-        <Link href="/" aria-label="CSMV Notice Board, inicio" className="group flex items-center gap-3">
+        <Link href="/" aria-label="Agenda, inicio" className="group flex items-center gap-3">
           <span className="text-xl font-black uppercase leading-none tracking-[-0.05em] sm:text-2xl">
-            CSMV Notice Board
+            Agenda
           </span>
           <span className="hidden border-l border-white/25 pl-3 text-[0.65rem] font-bold uppercase leading-[1.35] tracking-[0.16em] text-[#f5bd24] sm:block">
             València<br />hecho por estudiantes

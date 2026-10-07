@@ -1,6 +1,6 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { getChatGPTUser } from "@/app/chatgpt-auth";
+import { requireReviewer as requireReviewKey } from "@/lib/review-auth";
 import { getDb } from "@/db";
 import { opportunitySubmissions } from "@/db/schema";
 import { parseOpportunitySkills } from "@/lib/opportunities";
@@ -12,20 +12,13 @@ const reviewSchema = z.object({
 
 const deleteSchema = z.object({ id: z.number().int().positive() });
 
-async function requireReviewer() {
-  const user = await getChatGPTUser();
-  if (!user) {
-    return Response.json({ error: "Inicia sesión para revisar anuncios." }, { status: 401 });
-  }
-  return user;
-}
 
-export async function GET() {
-  const reviewer = await requireReviewer();
-  if (reviewer instanceof Response) return reviewer;
+export async function GET(request: Request) {
+  const denied = await requireReviewKey(request);
+  if (denied) return denied;
 
   try {
-    const rows = await getDb()
+    const rows = await (await getDb())
       .select()
       .from(opportunitySubmissions)
       .orderBy(desc(opportunitySubmissions.createdAt), desc(opportunitySubmissions.id))
@@ -41,8 +34,8 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  const reviewer = await requireReviewer();
-  if (reviewer instanceof Response) return reviewer;
+  const denied = await requireReviewKey(request);
+  if (denied) return denied;
 
   try {
     const result = reviewSchema.safeParse(await request.json());
@@ -50,9 +43,9 @@ export async function PATCH(request: Request) {
       return Response.json({ error: "Acción no válida." }, { status: 400 });
     }
 
-    const [updated] = await getDb()
+    const [updated] = await (await getDb())
       .update(opportunitySubmissions)
-      .set({ status: result.data.status, reviewedAt: sql`CURRENT_TIMESTAMP` })
+      .set({ status: result.data.status, reviewedAt: sql`(now() AT TIME ZONE 'utc')::text` })
       .where(
         and(
           eq(opportunitySubmissions.id, result.data.id),
@@ -75,8 +68,8 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const reviewer = await requireReviewer();
-  if (reviewer instanceof Response) return reviewer;
+  const denied = await requireReviewKey(request);
+  if (denied) return denied;
 
   try {
     const result = deleteSchema.safeParse(await request.json());
@@ -84,7 +77,7 @@ export async function DELETE(request: Request) {
       return Response.json({ error: "Acción no válida." }, { status: 400 });
     }
 
-    const [deleted] = await getDb()
+    const [deleted] = await (await getDb())
       .delete(opportunitySubmissions)
       .where(eq(opportunitySubmissions.id, result.data.id))
       .returning({ id: opportunitySubmissions.id });
@@ -102,3 +95,5 @@ export async function DELETE(request: Request) {
 function safeSubmission<T extends { skills: string }>(row: T) {
   return { ...row, skills: parseOpportunitySkills(row.skills) };
 }
+
+export const dynamic = "force-dynamic";

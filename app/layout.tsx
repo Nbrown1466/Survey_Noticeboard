@@ -3,7 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "CSMV Notice Board | Música hecha por estudiantes",
+  title: "Agenda | Música hecha por estudiantes",
   description:
     "Bolos, recitales y oportunidades musicales creadas por estudiantes en València.",
   icons: {
