@@ -1,0 +1,3281 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta
+      name="description"
+      content="Encuesta para saber si el alumnado utilizaría el CSMV Notice Board."
+    />
+    <title>CSMV Notice Board | Encuesta para estudiantes</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: "Poppins";
+        src: url("/fonts/poppins-400.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Poppins";
+        src: url("/fonts/poppins-600.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Poppins";
+        src: url("/fonts/poppins-700.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Poppins";
+        src: url("/fonts/poppins-900.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 900;
+        font-display: swap;
+      }
+
+      :root {
+        --ink: #111318;
+        --muted: #626977;
+        --line: #dde0e6;
+        --paper: #ffffff;
+        --cream: #fff8e8;
+        --blue: #4f6dff;
+        --blue-dark: #354ed0;
+        --pink: #ff5b72;
+        --pink-dark: #d83952;
+        --yellow: #f5bd24;
+        --lime: #b9f227;
+        --teal: #39bda9;
+        --purple: #9a69ff;
+        --focus: #1f49ff;
+        --shadow: 8px 8px 0 #111318;
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          linear-gradient(rgba(17, 19, 24, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(17, 19, 24, 0.035) 1px, transparent 1px),
+          var(--cream);
+        background-size: 26px 26px;
+        color: var(--ink);
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      button,
+      label,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: 8px;
+        left: 8px;
+        transform: translateY(-160%);
+        border: 2px solid var(--ink);
+        background: var(--lime);
+        color: var(--ink);
+        padding: 10px 14px;
+        font-weight: 700;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .masthead {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-bottom: 2px solid var(--ink);
+        background: var(--ink);
+        color: white;
+      }
+
+      .masthead-inner {
+        display: flex;
+        min-height: 74px;
+        max-width: 1180px;
+        margin: 0 auto;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 12px 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 13px;
+        color: white;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: end;
+        gap: 3px;
+        border: 2px solid white;
+        background: #181b22;
+        padding: 7px;
+        transform: rotate(-2deg);
+      }
+
+      .brand-mark span:nth-child(1) {
+        height: 48%;
+        background: var(--blue);
+      }
+
+      .brand-mark span:nth-child(2) {
+        height: 82%;
+        background: var(--pink);
+      }
+
+      .brand-mark span:nth-child(3) {
+        height: 62%;
+        background: var(--yellow);
+      }
+
+      .brand-mark span:nth-child(4) {
+        height: 100%;
+        background: var(--lime);
+      }
+
+      .brand-mark span:nth-child(5) {
+        height: 70%;
+        background: var(--purple);
+      }
+
+      .brand-copy strong,
+      .brand-copy small {
+        display: block;
+      }
+
+      .brand-copy strong {
+        font-size: 1.13rem;
+        font-weight: 900;
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+        text-transform: uppercase;
+      }
+
+      .brand-copy small {
+        margin-top: 3px;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .language-switch {
+        display: inline-flex;
+        border: 2px solid white;
+      }
+
+      .language-button {
+        min-width: 48px;
+        min-height: 38px;
+        border: 0;
+        background: transparent;
+        color: white;
+        font-size: 0.74rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+      }
+
+      .language-button + .language-button {
+        border-left: 2px solid white;
+      }
+
+      .language-button[aria-pressed="true"] {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+
+      .progress-wrap {
+        border-bottom: 1px solid #d7dbe2;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 3px 12px rgba(17, 19, 24, 0.08);
+      }
+
+      .progress-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 13px 24px 14px;
+      }
+
+      .progress-copy {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 8px;
+        color: #49505d;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #e8eaf0;
+      }
+
+      .progress-bar {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+        transition: width 260ms ease;
+      }
+
+      main {
+        width: min(1040px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 54px 0 72px;
+      }
+
+      .intro {
+        animation: enter 320ms ease both;
+      }
+
+      .intro-heading {
+        max-width: 790px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .signal-mark {
+        display: flex;
+        width: fit-content;
+        min-height: 64px;
+        margin: 0 auto 23px;
+        align-items: end;
+        gap: 6px;
+        border: 2px solid var(--ink);
+        background: white;
+        padding: 12px 16px;
+        box-shadow: 5px 5px 0 var(--ink);
+        transform: rotate(-1deg);
+      }
+
+      .signal-mark span {
+        display: block;
+        width: 10px;
+        border: 2px solid var(--ink);
+      }
+
+      .signal-mark span:nth-child(1) {
+        height: 20px;
+        background: var(--blue);
+      }
+
+      .signal-mark span:nth-child(2) {
+        height: 36px;
+        background: var(--pink);
+      }
+
+      .signal-mark span:nth-child(3) {
+        height: 27px;
+        background: var(--yellow);
+      }
+
+      .signal-mark span:nth-child(4) {
+        height: 43px;
+        background: var(--lime);
+      }
+
+      .signal-mark span:nth-child(5) {
+        height: 31px;
+        background: var(--purple);
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--blue-dark);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 17px;
+        font-size: clamp(2.4rem, 7vw, 4.9rem);
+        font-weight: 900;
+        letter-spacing: -0.065em;
+        line-height: 0.98;
+      }
+
+      .intro-heading > p:last-child {
+        max-width: 720px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.2vw, 1.18rem);
+        line-height: 1.7;
+      }
+
+      .step-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 42px 0 28px;
+      }
+
+      .step-card {
+        position: relative;
+        min-height: 205px;
+        overflow: hidden;
+        border: 2px solid var(--ink);
+        background: white;
+        padding: 28px 25px 24px;
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+
+      .step-card::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 9px;
+        content: "";
+        background: var(--accent);
+      }
+
+      .step-card:nth-child(1) {
+        --accent: var(--blue);
+      }
+
+      .step-card:nth-child(2) {
+        --accent: var(--teal);
+      }
+
+      .step-card:nth-child(3) {
+        --accent: var(--purple);
+      }
+
+      .step-number {
+        display: inline-flex;
+        min-height: 28px;
+        align-items: center;
+        border: 2px solid var(--ink);
+        background: color-mix(in srgb, var(--accent) 24%, white);
+        padding: 3px 9px;
+        font-size: 0.7rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .step-card h2 {
+        margin: 23px 0 9px;
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.2;
+      }
+
+      .step-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .consent-panel,
+      .resume-panel {
+        max-width: 760px;
+        margin: 24px auto 0;
+        border: 2px solid var(--ink);
+        background: white;
+        padding: 22px;
+      }
+
+      .resume-panel {
+        background: #eef1ff;
+        box-shadow: 5px 5px 0 var(--blue);
+      }
+
+      .resume-panel h2 {
+        margin-bottom: 7px;
+        font-size: 1.12rem;
+      }
+
+      .resume-panel p {
+        margin-bottom: 16px;
+        color: var(--muted);
+      }
+
+      .consent-label {
+        display: grid;
+        cursor: pointer;
+        grid-template-columns: 26px 1fr;
+        gap: 14px;
+        align-items: start;
+        font-size: 0.94rem;
+      }
+
+      .consent-label input {
+        width: 23px;
+        height: 23px;
+        margin: 2px 0 0;
+        accent-color: var(--blue);
+      }
+
+      .privacy-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .privacy-note svg {
+        width: 18px;
+        min-width: 18px;
+        margin-top: 2px;
+      }
+
+      .intro-actions,
+      .resume-actions,
+      .done-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 23px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        background: white;
+        color: var(--ink);
+        padding: 11px 20px;
+        font-weight: 800;
+        text-decoration: none;
+        transition:
+          transform 140ms ease,
+          box-shadow 140ms ease,
+          background 140ms ease;
+      }
+
+      .button:hover:not(:disabled) {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .button:active:not(:disabled) {
+        transform: translate(0, 0);
+        box-shadow: none;
+      }
+
+      .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.42;
+      }
+
+      .button-primary {
+        background: var(--yellow);
+      }
+
+      .button-dark {
+        background: var(--ink);
+        color: white;
+      }
+
+      .button-blue {
+        background: var(--blue);
+        color: white;
+      }
+
+      .button-quiet {
+        border-color: transparent;
+        background: transparent;
+        color: #4c5360;
+      }
+
+      .survey-shell {
+        border: 2px solid var(--ink);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+        animation: enter 260ms ease both;
+      }
+
+      .section-header {
+        position: relative;
+        overflow: hidden;
+        border-bottom: 2px solid var(--ink);
+        background: #f4f6ff;
+        padding: 38px 44px 35px;
+      }
+
+      .section-header::after {
+        position: absolute;
+        top: -52px;
+        right: -42px;
+        width: 170px;
+        height: 170px;
+        border: 24px solid rgba(79, 109, 255, 0.12);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .section-header h1 {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin-bottom: 9px;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+      }
+
+      .section-header p:last-child {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .concept-card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 19px;
+        margin: 32px 44px 0;
+        border: 2px solid var(--ink);
+        background: var(--cream);
+        padding: 23px;
+        box-shadow: 5px 5px 0 var(--yellow);
+      }
+
+      .concept-icon {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        background: var(--yellow);
+      }
+
+      .concept-icon svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .concept-card h2 {
+        margin: 0 0 5px;
+        font-size: 1.12rem;
+        font-weight: 800;
+      }
+
+      .concept-card p {
+        margin-bottom: 0;
+        color: #555c68;
+        font-size: 0.92rem;
+      }
+
+      .questions {
+        padding: 7px 44px 13px;
+      }
+
+      .question {
+        margin: 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 34px 0 36px;
+      }
+
+      .question:last-child {
+        border-bottom: 0;
+      }
+
+      .question.has-error {
+        margin-right: -18px;
+        margin-left: -18px;
+        border: 2px solid var(--pink-dark);
+        background: #fff4f6;
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+
+      .question legend {
+        width: 100%;
+        padding: 0;
+        color: #383e49;
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        font-weight: 700;
+        letter-spacing: -0.022em;
+        line-height: 1.42;
+      }
+
+      .question-number {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--blue-dark);
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+
+      .question-help {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .question-error {
+        margin: 10px 0 0;
+        color: #a7162d;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin-top: 20px;
+      }
+
+      .choice {
+        position: relative;
+        display: flex;
+        min-height: 58px;
+        cursor: pointer;
+        align-items: center;
+        gap: 12px;
+        border: 2px solid #aeb3bd;
+        background: white;
+        padding: 12px 14px;
+        color: #3f4651;
+        transition:
+          border-color 120ms ease,
+          background 120ms ease,
+          transform 120ms ease;
+      }
+
+      .choice:hover {
+        border-color: var(--ink);
+        transform: translateY(-1px);
+      }
+
+      .choice:has(input:focus-visible) {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      .choice:has(input:checked) {
+        border-color: var(--ink);
+        background: #eef1ff;
+        box-shadow: 3px 3px 0 var(--blue);
+        color: var(--ink);
+      }
+
+      .choice:has(input:disabled) {
+        cursor: not-allowed;
+        opacity: 0.42;
+      }
+
+      .choice input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .control-mark {
+        display: grid;
+        width: 23px;
+        height: 23px;
+        min-width: 23px;
+        place-items: center;
+        border: 2px solid #8a919c;
+        background: white;
+      }
+
+      .choice.radio .control-mark {
+        border-radius: 50%;
+      }
+
+      .choice input:checked + .control-mark {
+        border-color: var(--ink);
+        background: var(--blue);
+        box-shadow: inset 0 0 0 4px white;
+      }
+
+      .choice.checkbox input:checked + .control-mark {
+        box-shadow: none;
+      }
+
+      .choice.checkbox input:checked + .control-mark::after {
+        width: 9px;
+        height: 5px;
+        border-bottom: 3px solid white;
+        border-left: 3px solid white;
+        content: "";
+        transform: translateY(-1px) rotate(-45deg);
+      }
+
+      .choice-text {
+        flex: 1;
+        font-size: 0.91rem;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .other-input {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 12px;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        background: white;
+        padding: 10px 12px;
+        color: var(--ink);
+      }
+
+      .scale-wrap {
+        margin-top: 22px;
+      }
+
+      .scale-endpoints {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 12px;
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
+      .scale-endpoints span:first-child {
+        color: var(--pink-dark);
+      }
+
+      .scale-endpoints span:last-child {
+        color: var(--blue-dark);
+        text-align: right;
+      }
+
+      .scale-options {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(54px, 1fr));
+        gap: 13px;
+        align-items: center;
+        justify-items: center;
+      }
+
+      .scale-option {
+        position: relative;
+        display: grid;
+        width: 64px;
+        min-width: 44px;
+        height: 64px;
+        min-height: 44px;
+        cursor: pointer;
+        place-items: center;
+        border-radius: 50%;
+      }
+
+      .scale-option input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .scale-dot {
+        display: block;
+        width: var(--dot-size);
+        height: var(--dot-size);
+        border: 3px solid var(--dot-color);
+        border-radius: 999px !important;
+        background: white;
+        transition:
+          transform 140ms ease,
+          background 140ms ease,
+          box-shadow 140ms ease;
+      }
+
+      .scale-option:hover .scale-dot {
+        transform: scale(1.08);
+      }
+
+      .scale-option:has(input:focus-visible) {
+        outline: 3px solid var(--focus);
+        outline-offset: 1px;
+      }
+
+      .scale-option input:checked + .scale-dot {
+        background: var(--dot-color);
+        box-shadow: inset 0 0 0 5px white;
+        transform: scale(1.06);
+      }
+
+      .scale-option:nth-child(1),
+      .scale-option:nth-child(5) {
+        --dot-size: 56px;
+      }
+
+      .scale-option:nth-child(2),
+      .scale-option:nth-child(4) {
+        --dot-size: 45px;
+      }
+
+      .scale-option:nth-child(3) {
+        --dot-size: 35px;
+      }
+
+      .scale-option:nth-child(1) {
+        --dot-color: var(--pink-dark);
+      }
+
+      .scale-option:nth-child(2) {
+        --dot-color: var(--pink);
+      }
+
+      .scale-option:nth-child(3) {
+        --dot-color: #8d939d;
+      }
+
+      .scale-option:nth-child(4) {
+        --dot-color: #7084ea;
+      }
+
+      .scale-option:nth-child(5) {
+        --dot-color: var(--blue-dark);
+      }
+
+      .scale-labels {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(54px, 1fr));
+        gap: 13px;
+        margin-top: 8px;
+        color: #747b86;
+        font-size: 0.69rem;
+        text-align: center;
+      }
+
+      .not-sure-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 14px;
+      }
+
+      .not-sure-choice {
+        position: relative;
+        display: inline-flex;
+        min-height: 40px;
+        cursor: pointer;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #aeb3bd;
+        background: #f7f8fa;
+        padding: 7px 11px;
+        color: #555d69;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .not-sure-choice input {
+        width: 17px;
+        height: 17px;
+        margin: 0;
+        accent-color: var(--blue);
+      }
+
+      .not-sure-choice:has(input:checked) {
+        border-color: var(--ink);
+        background: var(--yellow);
+        color: var(--ink);
+      }
+
+      .matrix {
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      .matrix-row {
+        border-bottom: 1px solid var(--line);
+        padding: 24px 0;
+      }
+
+      .matrix-row:last-child {
+        border-bottom: 0;
+      }
+
+      .matrix-statement {
+        display: block;
+        margin-bottom: 15px;
+        color: #454c57;
+        font-weight: 650;
+      }
+
+      .matrix-row .scale-wrap {
+        margin-top: 0;
+      }
+
+      .matrix-row .scale-endpoints {
+        font-size: 0.75rem;
+      }
+
+      .matrix-row .scale-option {
+        width: 52px;
+        height: 52px;
+      }
+
+      .matrix-row .scale-option:nth-child(1),
+      .matrix-row .scale-option:nth-child(5) {
+        --dot-size: 46px;
+      }
+
+      .matrix-row .scale-option:nth-child(2),
+      .matrix-row .scale-option:nth-child(4) {
+        --dot-size: 37px;
+      }
+
+      .matrix-row .scale-option:nth-child(3) {
+        --dot-size: 30px;
+      }
+
+      .textarea-wrap {
+        margin-top: 17px;
+      }
+
+      .tester-contact-panel {
+        margin-top: 18px;
+        border: 2px solid var(--ink);
+        background: #f4f6ff;
+        padding: 20px;
+        box-shadow: 4px 4px 0 var(--blue);
+      }
+
+      .email-label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 800;
+      }
+
+      .email-input {
+        display: block;
+        width: 100%;
+        min-height: 50px;
+        margin-top: 8px;
+        border: 2px solid var(--ink);
+        border-radius: 0;
+        background: white;
+        padding: 11px 13px;
+        color: var(--ink);
+      }
+
+      .tester-consent {
+        display: grid;
+        cursor: pointer;
+        grid-template-columns: 23px 1fr;
+        gap: 11px;
+        align-items: start;
+        margin-top: 17px;
+        color: #4a5260;
+        font-size: 0.84rem;
+        line-height: 1.55;
+      }
+
+      .tester-consent input {
+        width: 21px;
+        height: 21px;
+        margin: 2px 0 0;
+        accent-color: var(--blue);
+      }
+
+      textarea {
+        display: block;
+        width: 100%;
+        min-height: 150px;
+        resize: vertical;
+        border: 2px solid #9da4af;
+        border-radius: 0;
+        background: white;
+        padding: 15px;
+        color: var(--ink);
+        line-height: 1.55;
+      }
+
+      textarea:focus {
+        border-color: var(--ink);
+      }
+
+      .text-counter {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-align: right;
+      }
+
+      .validation-summary {
+        margin: 18px 44px 0;
+        border: 2px solid var(--pink-dark);
+        background: #fff0f3;
+        padding: 16px 18px;
+        color: #851527;
+      }
+
+      .validation-summary strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .survey-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 2px solid var(--ink);
+        background: #f5f6f8;
+        padding: 22px 44px;
+      }
+
+      .save-note {
+        color: #6d7480;
+        font-size: 0.76rem;
+        text-align: center;
+      }
+
+      .save-note strong {
+        color: #424955;
+      }
+
+      .done {
+        border: 2px solid var(--ink);
+        background: white;
+        padding: clamp(28px, 6vw, 64px);
+        box-shadow: var(--shadow);
+        text-align: center;
+        animation: enter 300ms ease both;
+      }
+
+      .done-mark {
+        display: grid;
+        width: 82px;
+        height: 82px;
+        margin: 0 auto 25px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--lime);
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+
+      .done-mark svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .done h1 {
+        margin-bottom: 13px;
+        font-size: clamp(2.3rem, 6vw, 4.2rem);
+      }
+
+      .done-lead {
+        max-width: 690px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 1.02rem;
+      }
+
+      .local-banner {
+        max-width: 690px;
+        margin: 24px auto 0;
+        border: 2px solid var(--ink);
+        background: #eef1ff;
+        padding: 16px 18px;
+        text-align: left;
+      }
+
+      .local-banner strong {
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      .local-banner p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .response-id-box {
+        max-width: 520px;
+        margin: 24px auto 0;
+        border: 2px solid var(--ink);
+        background: var(--yellow);
+        padding: 20px;
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+
+      .response-id-box span,
+      .response-id-box strong {
+        display: block;
+      }
+
+      .response-id-box span {
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .response-id-box strong {
+        margin-top: 5px;
+        font-size: clamp(1.8rem, 6vw, 2.8rem);
+        letter-spacing: 0.04em;
+      }
+
+      .summary-grid {
+        display: grid;
+        max-width: 780px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 30px auto 0;
+      }
+
+      .summary-card {
+        border: 2px solid var(--ink);
+        background: var(--cream);
+        padding: 19px 16px;
+        text-align: left;
+      }
+
+      .summary-card span,
+      .summary-card strong {
+        display: block;
+      }
+
+      .summary-card span {
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .summary-card strong {
+        font-size: 0.94rem;
+        line-height: 1.35;
+      }
+
+      .footer-note {
+        max-width: 720px;
+        margin: 30px auto 0;
+        color: #7a818c;
+        font-size: 0.78rem;
+      }
+
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(9px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .masthead-inner {
+          min-height: 66px;
+          padding: 10px 16px;
+        }
+
+        .brand-copy small {
+          display: none;
+        }
+
+        .progress-inner {
+          padding-right: 16px;
+          padding-left: 16px;
+        }
+
+        main {
+          width: min(100% - 24px, 1040px);
+          padding-top: 36px;
+        }
+
+        .step-cards,
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .step-card {
+          min-height: 0;
+        }
+
+        .section-header {
+          padding: 30px 22px 28px;
+        }
+
+        .questions {
+          padding: 4px 22px 9px;
+        }
+
+        .concept-card {
+          grid-template-columns: 1fr;
+          margin: 24px 22px 0;
+        }
+
+        .choice-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .validation-summary {
+          margin-right: 22px;
+          margin-left: 22px;
+        }
+
+        .survey-nav {
+          flex-wrap: wrap;
+          padding: 18px 22px;
+        }
+
+        .survey-nav .button {
+          flex: 1;
+        }
+
+        .save-note {
+          width: 100%;
+          order: 3;
+        }
+
+        .scale-options,
+        .scale-labels {
+          grid-template-columns: repeat(5, minmax(44px, 1fr));
+          gap: 3px;
+        }
+
+        .scale-option {
+          width: 52px;
+          height: 58px;
+        }
+
+        .scale-option:nth-child(1),
+        .scale-option:nth-child(5) {
+          --dot-size: 48px;
+        }
+
+        .scale-option:nth-child(2),
+        .scale-option:nth-child(4) {
+          --dot-size: 40px;
+        }
+
+        .scale-labels span:nth-child(2),
+        .scale-labels span:nth-child(4) {
+          visibility: hidden;
+        }
+
+        .matrix-row .scale-option {
+          width: 46px;
+          height: 50px;
+        }
+
+        .matrix-row .scale-option:nth-child(1),
+        .matrix-row .scale-option:nth-child(5) {
+          --dot-size: 42px;
+        }
+
+        .intro-actions .button,
+        .done-actions .button {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 390px) {
+        .brand-mark {
+          width: 38px;
+          height: 38px;
+        }
+
+        .brand-copy strong {
+          font-size: 0.96rem;
+        }
+
+        .language-button {
+          min-width: 44px;
+        }
+
+        .scale-options,
+        .scale-labels {
+          grid-template-columns: repeat(5, minmax(42px, 1fr));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">Ir a la encuesta</a>
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a class="brand" href="/" id="brand-link" aria-label="Volver a CSMV Notice Board">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <span class="brand-copy">
+            <strong>CSMV Notice Board</strong>
+            <small data-i18n="brandSubtitle">Encuesta para estudiantes</small>
+          </span>
+        </a>
+        <div class="language-switch" id="language-switch" role="group" aria-label="Idioma">
+          <button class="language-button" type="button" data-language="es" aria-pressed="true">ES</button>
+          <button class="language-button" type="button" data-language="va" aria-pressed="false">VAL</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-wrap" id="progress-wrap" hidden>
+      <div class="progress-inner">
+        <div class="progress-copy">
+          <span id="progress-label">Sección 1 de 4</span>
+          <span id="progress-percent">25%</span>
+        </div>
+        <div
+          class="progress-track"
+          id="progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="25"
+          aria-labelledby="progress-label"
+        >
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <section class="intro" id="intro-screen" aria-labelledby="intro-title">
+        <div class="intro-heading">
+          <div class="signal-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="eyebrow" data-i18n="introEyebrow">Investigación estudiantil · 5 a 7 minutos</p>
+          <h1 id="intro-title" data-i18n="introTitle">¿Utilizarías el CSMV Notice Board?</h1>
+          <p data-i18n="introDescription">
+            Cuéntanos cómo descubres, frecuentas y promocionas conciertos, recitales, jam sessions y proyectos musicales de estudiantes. Tus respuestas ayudarán a preparar una propuesta realista.
+          </p>
+        </div>
+
+        <div class="step-cards" id="survey-stages" aria-label="Etapas de la encuesta">
+          <article class="step-card">
+            <span class="step-number" data-i18n="step1Label">Paso 1</span>
+            <h2 data-i18n="step1Title">Tu actividad musical actual</h2>
+            <p data-i18n="step1Description">Cómo te enteras de los eventos y cuáles podrías estar perdiéndote.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" data-i18n="step2Label">Paso 2</span>
+            <h2 data-i18n="step2Title">Valora la idea del CSMV Notice Board</h2>
+            <p data-i18n="step2Description">Si lo consultarías, asistirías a eventos o compartirías una actuación.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number" data-i18n="step3Label">Paso 3</span>
+            <h2 data-i18n="step3Title">Ayuda a definir la prueba piloto</h2>
+            <p data-i18n="step3Description">Elige los contenidos, datos, funciones y medidas de seguridad más importantes.</p>
+          </article>
+        </div>
+
+        <aside class="resume-panel" id="resume-panel" hidden>
+          <h2 data-i18n="resumeTitle">¿Quieres continuar donde lo dejaste?</h2>
+          <p data-i18n="resumeDescription">Hay una encuesta guardada en este navegador. Todavía no se ha enviado.</p>
+          <div class="resume-actions">
+            <button class="button button-blue" id="resume-button" type="button" data-i18n="resumeButton">Continuar la encuesta</button>
+            <button class="button" id="discard-button" type="button" data-i18n="startAgainButton">Empezar de nuevo</button>
+          </div>
+        </aside>
+
+        <div class="consent-panel" id="consent-panel">
+          <label class="consent-label">
+            <input id="consent-checkbox" type="checkbox" />
+            <span data-i18n="consentText">
+              He leído la información anterior y acepto participar. La participación es voluntaria y puedo dejarla en cualquier momento. Mis respuestas no incluirán mi nombre ni mi correo. Si me ofrezco para probar el tablón, podré facilitar un correo por separado.
+            </span>
+          </label>
+          <p class="privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="10" rx="1"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            <span data-i18n="privacyText">Las respuestas guardadas permanecen en este navegador. Al terminar, la encuesta se guarda con un identificador anónimo y no solicita tu nombre ni tu correo. Si te ofreces para colaborar en las pruebas, aparecerá un formulario de contacto opcional y separado.</span>
+          </p>
+          <div class="intro-actions">
+            <button class="button button-primary" id="start-button" type="button" disabled data-i18n="startButton">Empezar la encuesta</button>
+            <a class="button button-quiet" href="/" data-i18n="declineButton">No quiero participar</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="survey-shell" id="survey-screen" aria-labelledby="section-title" hidden>
+        <header class="section-header">
+          <p class="eyebrow" id="section-eyebrow">Sección 1 · Situación actual</p>
+          <h1 id="section-title" tabindex="-1">Tu actividad musical actual</h1>
+          <p id="section-description">Empecemos por lo que ocurre ahora antes de valorar la propuesta.</p>
+        </header>
+
+        <div class="concept-card" id="concept-card" hidden>
+          <span class="concept-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l10-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="16" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <div>
+            <h2 data-i18n="conceptTitle">La idea que estás valorando</h2>
+            <p data-i18n="conceptDescription">
+              CSMV Notice Board es un tablón digital adaptado al móvil para próximas actuaciones, jam sessions, recitales, agrupaciones y proyectos musicales de estudiantes del CSMV. Los eventos se muestran por fecha y pueden buscarse o filtrarse. El alumnado puede enviar un evento y un cartel para que se revisen antes de publicarlos. También puede incluir una selección de actividades relevantes de la escena musical valenciana.
+            </p>
+          </div>
+        </div>
+
+        <form id="survey-form" novalidate>
+          <div class="validation-summary" id="validation-summary" role="alert" tabindex="-1" hidden>
+            <strong data-i18n="validationTitle">Completa esta sección.</strong>
+            <span id="validation-message" data-i18n="validationMessage">Responde a la pregunta marcada antes de continuar.</span>
+          </div>
+          <div class="questions" id="questions"></div>
+          <footer class="survey-nav">
+            <button class="button" id="back-button" type="button" data-i18n="backButton">Atrás</button>
+            <p class="save-note" id="save-note" aria-live="polite">
+              <strong>Guardado en este dispositivo</strong><br />Se enviará al terminar.
+            </p>
+            <button class="button button-dark" id="next-button" type="button" data-i18n="nextButton">Siguiente sección</button>
+          </footer>
+        </form>
+      </section>
+
+      <section class="done" id="done-screen" aria-labelledby="done-title" hidden>
+        <div class="done-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="m5 12 4 4L19 6"></path>
+          </svg>
+        </div>
+        <p class="eyebrow" data-i18n="doneEyebrow">Encuesta completada</p>
+        <h1 id="done-title" tabindex="-1" data-i18n="doneTitle">Gracias por ayudarnos a mejorar el tablón.</h1>
+        <p class="done-lead" data-i18n="doneLead">Tu respuesta anónima se ha guardado para la propuesta del proyecto.</p>
+
+        <div class="local-banner">
+          <strong data-i18n="privacyResultTitle">Tus respuestas se han guardado sin tu nombre ni tu correo.</strong>
+          <p data-i18n="privacyResultDescription">
+            Si te has ofrecido para colaborar en las pruebas, tu correo se ha guardado en una lista de contactos separada y no está asociado a este identificador ni a tus respuestas.
+          </p>
+        </div>
+
+        <div class="response-id-box">
+          <span data-i18n="responseIdLabel">Tu identificador de respuesta anónima</span>
+          <strong id="response-id">CSMV-000000</strong>
+        </div>
+
+        <div class="summary-grid" id="summary-grid"></div>
+
+        <div class="done-actions">
+          <button class="button button-blue" id="copy-id-button" type="button" data-i18n="copyIdButton">Copiar identificador</button>
+          <button class="button" id="restart-button" type="button" data-i18n="restartButton">Enviar otra respuesta</button>
+          <a class="button button-quiet" href="/" data-i18n="returnButton">Volver a CSMV Notice Board</a>
+        </div>
+        <p class="footer-note">
+          <span data-i18n="footerNote">Guarda el identificador solo si quieres conservar una referencia para el equipo de revisión.</span>
+        </p>
+      </section>
+    </main>
+
+    <div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const VERSION = 1;
+        const SAVED_PROGRESS_KEY = "csmv-notice-board-survey-progress-v1";
+        const RESPONSE_KEY = "csmv-notice-board-survey-response-v1";
+        const LANGUAGE_KEY = "csmv-notice-board-survey-language";
+
+        const UI_COPY = {
+          es: {
+            documentTitle: "CSMV Notice Board | Encuesta para estudiantes",
+            metaDescription: "Encuesta para saber si el alumnado utilizaría el CSMV Notice Board.",
+            brandAria: "Volver a CSMV Notice Board",
+            languageAria: "Idioma",
+            skipLink: "Ir a la encuesta",
+            brandSubtitle: "Encuesta para estudiantes",
+            introEyebrow: "Investigación estudiantil · 5 a 7 minutos",
+            introTitle: "¿Utilizarías el CSMV Notice Board?",
+            introDescription: "Cuéntanos cómo descubres, frecuentas y promocionas conciertos, recitales, jam sessions y proyectos musicales de estudiantes. Tus respuestas ayudarán a preparar una propuesta realista.",
+            step1Label: "Paso 1",
+            step1Title: "Tu actividad musical actual",
+            step1Description: "Cómo te enteras de los eventos y cuáles podrías estar perdiéndote.",
+            step2Label: "Paso 2",
+            step2Title: "Valora la idea del CSMV Notice Board",
+            step2Description: "Si lo consultarías, asistirías a eventos o compartirías una actuación.",
+            step3Label: "Paso 3",
+            step3Title: "Ayuda a definir la prueba piloto",
+            step3Description: "Elige los contenidos, datos, funciones y medidas de seguridad más importantes.",
+            surveyStagesAria: "Etapas de la encuesta",
+            resumeTitle: "¿Quieres continuar donde lo dejaste?",
+            resumeDescription: "Hay una encuesta guardada en este navegador. Todavía no se ha enviado.",
+            resumeButton: "Continuar la encuesta",
+            startAgainButton: "Empezar de nuevo",
+            consentText: "He leído la información anterior y acepto participar. La participación es voluntaria y puedo dejarla en cualquier momento. Mis respuestas no incluirán mi nombre ni mi correo. Si me ofrezco para probar el tablón, podré facilitar un correo por separado.",
+            privacyText: "Las respuestas guardadas permanecen en este navegador. Al terminar, la encuesta se guarda con un identificador anónimo y no solicita tu nombre ni tu correo. Si te ofreces para colaborar en las pruebas, aparecerá un formulario de contacto opcional y separado.",
+            startButton: "Empezar la encuesta",
+            declineButton: "No quiero participar",
+            conceptTitle: "La idea que estás valorando",
+            conceptDescription: "CSMV Notice Board es un tablón digital adaptado al móvil para próximas actuaciones, jam sessions, recitales, agrupaciones y proyectos musicales de estudiantes del CSMV. Los eventos se muestran por fecha y pueden buscarse o filtrarse. El alumnado puede enviar un evento y un cartel para que se revisen antes de publicarlos. También puede incluir una selección de actividades relevantes de la escena musical valenciana.",
+            validationTitle: "Completa esta sección.",
+            validationMessage: "Responde a la pregunta marcada antes de continuar.",
+            backButton: "Atrás",
+            doneEyebrow: "Encuesta completada",
+            doneTitle: "Gracias por ayudarnos a mejorar el tablón.",
+            doneLead: "Tu respuesta anónima se ha guardado para la propuesta del proyecto.",
+            privacyResultTitle: "Tus respuestas se han guardado sin tu nombre ni tu correo.",
+            privacyResultDescription: "Si te has ofrecido para colaborar en las pruebas, tu correo se ha guardado en una lista de contactos separada y no está asociado a este identificador ni a tus respuestas.",
+            responseIdLabel: "Tu identificador de respuesta anónima",
+            copyIdButton: "Copiar identificador",
+            restartButton: "Enviar otra respuesta",
+            returnButton: "Volver a CSMV Notice Board",
+            footerNote: "Guarda el identificador solo si quieres conservar una referencia para el equipo de revisión.",
+            saveNoteHtml: "<strong>Guardado en este dispositivo</strong><br />Se enviará al terminar.",
+            saveUnavailableHtml: "<strong>No se puede guardar en el navegador</strong><br />Mantén esta pestaña abierta.",
+            notAnswered: "Sin respuesta",
+            agreementLabels: ["Totalmente en desacuerdo", "En desacuerdo", "Ni de acuerdo ni en desacuerdo", "De acuerdo", "Totalmente de acuerdo"],
+            otherPlaceholder: "Especifica tu respuesta",
+            selectedLimited: "{count} de {max} seleccionadas",
+            selected: "{count} seleccionadas",
+            textPlaceholder: "Escribe tu respuesta aquí...",
+            emailLabel: "Correo electrónico",
+            emailPlaceholder: "estudiante@ejemplo.com",
+            testerConsent: "Acepto que el equipo de CSMV Notice Board guarde este correo por separado y lo utilice para invitarme a probar futuras versiones del tablón. No se asociará a mis respuestas de la encuesta.",
+            required: "Obligatoria",
+            optional: "Opcional",
+            question: "Pregunta",
+            finishButton: "Finalizar encuesta",
+            nextButton: "Siguiente sección",
+            limitAnnouncement: "Puedes elegir hasta {max} opciones en esta pregunta.",
+            limitHint: "Puedes elegir hasta {max}. Desmarca una opción antes de elegir otra.",
+            matrixError: "Elige una respuesta para cada afirmación.",
+            testerError: "Introduce un correo válido y confirma el consentimiento para las pruebas.",
+            answerError: "Elige al menos una respuesta antes de continuar.",
+            oneMissing: "Responde a la pregunta marcada antes de continuar.",
+            manyMissing: "Responde a las {count} preguntas marcadas antes de continuar.",
+            progress: "Sección {current} de {total}",
+            saving: "Guardando respuesta...",
+            saveError: "No se ha podido guardar la respuesta.",
+            testerSaveError: "No se ha podido guardar el correo para las pruebas.",
+            connectionError: "No se ha podido guardar la respuesta. Comprueba la conexión e inténtalo de nuevo.",
+            partialSaveError: "Tu respuesta anónima se ha guardado como {id}, pero el contacto para las pruebas no se ha guardado. {message}",
+            retryButton: "Volver a intentar",
+            weeklySummary: "Consulta semanal",
+            attendanceSummary: "Se plantearía asistir",
+            pilotSummary: "Apoya la prueba piloto",
+            copiedAnnouncement: "Identificador copiado.",
+            copiedButton: "Identificador copiado",
+            idAnnouncement: "Tu identificador de respuesta es {id}.",
+            resetConfirm: "¿Quieres borrar esta respuesta local y empezar una encuesta nueva?",
+            discardConfirm: "¿Quieres borrar la encuesta guardada y empezar de nuevo?",
+            languageChanged: "Idioma cambiado a español.",
+          },
+          va: {
+            documentTitle: "CSMV Notice Board | Enquesta per a estudiants",
+            metaDescription: "Enquesta per a saber si l'alumnat utilitzaria el CSMV Notice Board.",
+            brandAria: "Tornar a CSMV Notice Board",
+            languageAria: "Idioma",
+            skipLink: "Anar a l'enquesta",
+            brandSubtitle: "Enquesta per a estudiants",
+            introEyebrow: "Investigació estudiantil · 5 a 7 minuts",
+            introTitle: "Utilitzaries el CSMV Notice Board?",
+            introDescription: "Conta'ns com descobreixes, freqüentes i promociones concerts, recitals, jam sessions i projectes musicals d'estudiants. Les teues respostes ajudaran a preparar una proposta realista.",
+            step1Label: "Pas 1",
+            step1Title: "La teua activitat musical actual",
+            step1Description: "Com t'assabentes dels esdeveniments i quins podries estar perdent-te.",
+            step2Label: "Pas 2",
+            step2Title: "Valora la idea del CSMV Notice Board",
+            step2Description: "Si el consultaries, assistires a esdeveniments o compartires una actuació.",
+            step3Label: "Pas 3",
+            step3Title: "Ajuda a definir la prova pilot",
+            step3Description: "Tria els continguts, dades, funcions i mesures de seguretat més importants.",
+            surveyStagesAria: "Etapes de l'enquesta",
+            resumeTitle: "Vols continuar on ho vas deixar?",
+            resumeDescription: "Hi ha una enquesta guardada en este navegador. Encara no s'ha enviat.",
+            resumeButton: "Continuar l'enquesta",
+            startAgainButton: "Començar de nou",
+            consentText: "He llegit la informació anterior i accepte participar. La participació és voluntària i puc deixar-la en qualsevol moment. Les meues respostes no inclouran el meu nom ni el meu correu. Si m'oferisc per a provar el tauler, podré facilitar un correu per separat.",
+            privacyText: "Les respostes guardades romanen en este navegador. En acabar, l'enquesta es guarda amb un identificador anònim i no demana el teu nom ni el teu correu. Si t'ofereixes per a col·laborar en les proves, apareixerà un formulari de contacte opcional i separat.",
+            startButton: "Començar l'enquesta",
+            declineButton: "No vull participar",
+            conceptTitle: "La idea que estàs valorant",
+            conceptDescription: "CSMV Notice Board és un tauler digital adaptat al mòbil per a pròximes actuacions, jam sessions, recitals, agrupacions i projectes musicals d'estudiants del CSMV. Els esdeveniments es mostren per data i es poden buscar o filtrar. L'alumnat pot enviar un esdeveniment i un cartell perquè es revisen abans de publicar-los. També pot incloure una selecció d'activitats rellevants de l'escena musical valenciana.",
+            validationTitle: "Completa esta secció.",
+            validationMessage: "Respon a la pregunta marcada abans de continuar.",
+            backButton: "Arrere",
+            doneEyebrow: "Enquesta completada",
+            doneTitle: "Gràcies per ajudar-nos a millorar el tauler.",
+            doneLead: "La teua resposta anònima s'ha guardat per a la proposta del projecte.",
+            privacyResultTitle: "Les teues respostes s'han guardat sense el teu nom ni el teu correu.",
+            privacyResultDescription: "Si t'has oferit per a col·laborar en les proves, el teu correu s'ha guardat en una llista de contactes separada i no està associat a este identificador ni a les teues respostes.",
+            responseIdLabel: "El teu identificador de resposta anònima",
+            copyIdButton: "Copiar l'identificador",
+            restartButton: "Enviar una altra resposta",
+            returnButton: "Tornar a CSMV Notice Board",
+            footerNote: "Guarda l'identificador només si vols conservar una referència per a l'equip de revisió.",
+            saveNoteHtml: "<strong>Guardat en este dispositiu</strong><br />S'enviarà en acabar.",
+            saveUnavailableHtml: "<strong>No es pot guardar en el navegador</strong><br />Mantín oberta esta pestanya.",
+            notAnswered: "Sense resposta",
+            agreementLabels: ["Totalment en desacord", "En desacord", "Ni d'acord ni en desacord", "D'acord", "Totalment d'acord"],
+            otherPlaceholder: "Especifica la resposta",
+            selectedLimited: "{count} de {max} seleccionades",
+            selected: "{count} seleccionades",
+            textPlaceholder: "Escriu la teua resposta ací...",
+            emailLabel: "Correu electrònic",
+            emailPlaceholder: "estudiant@exemple.com",
+            testerConsent: "Accepte que l'equip de CSMV Notice Board guarde este correu per separat i l'utilitze per a convidar-me a provar futures versions del tauler. No s'associarà a les meues respostes de l'enquesta.",
+            required: "Obligatòria",
+            optional: "Opcional",
+            question: "Pregunta",
+            finishButton: "Finalitzar l'enquesta",
+            nextButton: "Secció següent",
+            limitAnnouncement: "Pots triar fins a {max} opcions en esta pregunta.",
+            limitHint: "Pots triar fins a {max}. Desmarca una opció abans de triar-ne una altra.",
+            matrixError: "Tria una resposta per a cada afirmació.",
+            testerError: "Introduïx un correu vàlid i confirma el consentiment per a les proves.",
+            answerError: "Tria almenys una resposta abans de continuar.",
+            oneMissing: "Respon a la pregunta marcada abans de continuar.",
+            manyMissing: "Respon a les {count} preguntes marcades abans de continuar.",
+            progress: "Secció {current} de {total}",
+            saving: "Guardant la resposta...",
+            saveError: "No s'ha pogut guardar la resposta.",
+            testerSaveError: "No s'ha pogut guardar el correu per a les proves.",
+            connectionError: "No s'ha pogut guardar la resposta. Comprova la connexió i torna-ho a intentar.",
+            partialSaveError: "La teua resposta anònima s'ha guardat com a {id}, però el contacte per a les proves no s'ha guardat. {message}",
+            retryButton: "Torna-ho a intentar",
+            weeklySummary: "Consulta setmanal",
+            attendanceSummary: "Es plantejaria assistir-hi",
+            pilotSummary: "Dona suport a la prova pilot",
+            copiedAnnouncement: "Identificador copiat.",
+            copiedButton: "Identificador copiat",
+            idAnnouncement: "El teu identificador de resposta és {id}.",
+            resetConfirm: "Vols esborrar esta resposta local i començar una enquesta nova?",
+            discardConfirm: "Vols esborrar l'enquesta guardada i començar de nou?",
+            languageChanged: "Idioma canviat a valencià.",
+          },
+        };
+
+        let currentLanguage = "es";
+        try {
+          const storedLanguage = localStorage.getItem(LANGUAGE_KEY);
+          if (storedLanguage === "va") currentLanguage = "va";
+        } catch {
+          // Spanish remains the default when browser storage is unavailable.
+        }
+
+        function copy(key) {
+          return UI_COPY[currentLanguage][key] ?? UI_COPY.es[key] ?? key;
+        }
+
+        function formatCopy(key, values = {}) {
+          return String(copy(key)).replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ""));
+        }
+
+        const option = (value, label, extras = {}) => ({ value, label, ...extras });
+
+        const questionsByStep = [
+          [
+            {
+              id: "q1_year",
+              type: "single",
+              title: "¿En qué curso estás?",
+              required: true,
+              options: [
+                option("year_1", "Primer curso"),
+                option("year_2", "Segundo curso"),
+                option("year_3", "Tercer curso"),
+                option("year_4", "Cuarto curso"),
+                option("postgraduate_other", "Posgrado u otro"),
+                option("prefer_not", "Prefiero no decirlo"),
+              ],
+            },
+            {
+              id: "q2_activity",
+              type: "multi",
+              title: "¿Cuáles de estas actividades has realizado durante los últimos seis meses?",
+              help: "Selecciona todas las que correspondan.",
+              required: true,
+              exclusive: ["none"],
+              options: [
+                option("attended_student", "He asistido a una actuación de otro estudiante"),
+                option("performed", "He actuado en un concierto, recital, jam session o evento"),
+                option("organised", "He organizado o promocionado un evento musical"),
+                option("looked_for_project", "He buscado una jam session, agrupación o proyecto musical"),
+                option("attended_local", "He asistido a un evento profesional o comunitario en València"),
+                option("none", "Ninguna de estas"),
+              ],
+            },
+            {
+              id: "q3_channels",
+              type: "multi",
+              title: "¿Dónde sueles enterarte de las actuaciones y los eventos musicales de estudiantes?",
+              help: "Elige hasta tres opciones.",
+              required: true,
+              max: 3,
+              exclusive: ["usually_not"],
+              options: [
+                option("friends", "Amistades o compañeros de clase"),
+                option("teachers", "Profesorado"),
+                option("group_chats", "WhatsApp, Telegram u otros chats de grupo"),
+                option("social", "Instagram, TikTok u otras redes sociales"),
+                option("school_channels", "Web, portal o correo del centro"),
+                option("posters", "Carteles en el centro"),
+                option("venue_sites", "Webs de salas o de venta de entradas"),
+                option("artist_accounts", "Redes sociales de los intérpretes"),
+                option("usually_not", "Normalmente no me entero"),
+                option("other", "Otra", { other: true }),
+              ],
+            },
+            {
+              id: "q4_too_late",
+              type: "single",
+              title:
+                "Durante los últimos tres meses, ¿cuántas veces te has enterado demasiado tarde de un evento al que podrías haber asistido?",
+              required: true,
+              options: [
+                option("never", "Nunca"),
+                option("once", "Una vez"),
+                option("two_three", "Dos o tres veces"),
+                option("four_plus", "Cuatro veces o más"),
+                option("do_not_look", "Normalmente no busco este tipo de eventos"),
+                option("not_sure", "No lo sé"),
+              ],
+            },
+            {
+              id: "q5_find_easy",
+              type: "scale",
+              title: "¿Qué facilidad tienes para encontrar en un solo lugar eventos musicales de estudiantes que te interesen?",
+              required: true,
+              low: "Muy difícil",
+              high: "Muy fácil",
+              labels: ["Muy difícil", "Difícil", "Ni fácil ni difícil", "Fácil", "Muy fácil"],
+              extras: [option("not_sure", "No lo sé")],
+            },
+          ],
+          [
+            {
+              id: "q6_check",
+              type: "scale",
+              title: "¿Qué probabilidad hay de que consultes CSMV Notice Board al menos una vez durante una semana lectiva normal?",
+              required: true,
+              low: "Seguro que no",
+              high: "Seguro que sí",
+              labels: ["Seguro que no", "Probablemente no", "No lo sé", "Probablemente sí", "Seguro que sí"],
+            },
+            {
+              id: "q7_attend",
+              type: "scale",
+              title: "Si encontraras un evento interesante en el tablón, ¿qué probabilidad habría de que te plantearas asistir?",
+              required: true,
+              low: "Muy improbable",
+              high: "Muy probable",
+              labels: ["Muy improbable", "Improbable", "No lo sé", "Probable", "Muy probable"],
+            },
+            {
+              id: "q8_access",
+              type: "multi",
+              title: "¿Qué medios utilizarías probablemente para acceder al tablón?",
+              help: "Elige hasta dos opciones.",
+              required: true,
+              max: 2,
+              options: [
+                option("school_portal", "Un enlace en la web o el portal del centro"),
+                option("qr_posters", "Un código QR en carteles del centro"),
+                option("social", "Instagram u otra red social"),
+                option("group_chats", "Grupos de WhatsApp o Telegram"),
+                option("email", "Un resumen periódico por correo"),
+                option("notification", "Una notificación o recordatorio"),
+                option("bookmark", "Un enlace guardado o marcador"),
+                option("performer_link", "Un enlace compartido por el intérprete"),
+                option("other", "Otra", { other: true }),
+              ],
+            },
+            {
+              id: "q9_scope",
+              type: "single",
+              title: "¿Qué eventos debería incluir el tablón?",
+              required: true,
+              options: [
+                option("student_only", "Solo actuaciones y eventos organizados o interpretados por estudiantes"),
+                option("student_school", "Eventos de estudiantes y conciertos, recitales y clases magistrales oficiales del centro"),
+                option(
+                  "student_school_local",
+                  "Eventos de estudiantes y del centro, además de una selección de eventos locales en València",
+                ),
+                option("any_valencia", "Cualquier evento musical relevante en València"),
+                option("not_sure", "No lo sé"),
+              ],
+            },
+          ],
+          [
+            {
+              id: "q10_types",
+              type: "multi",
+              title: "¿Qué tipos de publicaciones te resultarían más útiles?",
+              help: "Elige hasta cuatro opciones.",
+              required: true,
+              max: 4,
+              options: [
+                option("student_gigs", "Actuaciones y conciertos de estudiantes"),
+                option("solo_recitals", "Recitales solistas"),
+                option("jams", "Jam sessions y micros abiertos"),
+                option("ensembles", "Agrupaciones, orquestas, bandas o coros"),
+                option("student_projects", "Composiciones o estrenos de proyectos de estudiantes"),
+                option("school_performances", "Actuaciones oficiales del centro"),
+                option("masterclasses", "Clases magistrales y talleres"),
+                option("local_events", "Selección de eventos profesionales o comunitarios"),
+                option("free_events", "Eventos gratuitos"),
+                option("other", "Otra", { other: true }),
+              ],
+            },
+            {
+              id: "q11_information",
+              type: "multi",
+              title: "¿Qué información necesitas antes de decidir si asistirás?",
+              help: "Elige hasta cinco opciones.",
+              required: true,
+              max: 5,
+              options: [
+                option("date_time", "Fecha y hora de inicio"),
+                option("venue_map", "Lugar y mapa o indicaciones"),
+                option("performers", "Nombre de los intérpretes o la agrupación"),
+                option("description", "Género, programa o descripción del evento"),
+                option("free_paid", "Si es gratuito o de pago"),
+                option("tickets", "Precio y enlace para reservar entradas"),
+                option("accessibility", "Información de accesibilidad"),
+                option("updates", "Avisos de cancelación o cambios de horario"),
+                option("last_checked", "Cuándo se revisó la publicación por última vez"),
+                option("origin", "Si es un evento de estudiantes, del centro o externo"),
+              ],
+            },
+            {
+              id: "q12_features",
+              type: "multi",
+              title: "¿Qué funciones harían que utilizaras el tablón con más frecuencia?",
+              help: "Elige hasta cuatro opciones.",
+              required: true,
+              max: 4,
+              options: [
+                option("search", "Buscar por intérprete, lugar o nombre del evento"),
+                option("filters", "Filtros por género, tipo, fecha, lugar o precio"),
+                option("calendar_view", "Vista por fecha o calendario"),
+                option("add_calendar", "Añadir al calendario"),
+                option("alerts", "Avisos de recordatorio, cancelación o cambios"),
+                option("map", "Mapa e indicaciones"),
+                option("save_share", "Guardar o compartir eventos"),
+                option("verified", "Etiqueta de verificación o aprobación del centro"),
+                option("languages", "Opciones en castellano, valenciano e inglés"),
+                option("report", "Una forma de avisar de información incorrecta"),
+              ],
+            },
+            {
+              id: "q13_barriers",
+              type: "multi",
+              title: "¿Qué podría impedir que utilizaras el tablón?",
+              help: "Elige hasta tres opciones.",
+              required: true,
+              max: 3,
+              exclusive: ["nothing"],
+              options: [
+                option("too_few", "No hay suficientes eventos relevantes"),
+                option("outdated", "La información puede estar desactualizada o ser incorrecta"),
+                option("forget", "Podría olvidarme de consultarlo"),
+                option("existing_channels", "Prefiero los canales que ya utilizo"),
+                option("no_reminders", "No ofrece recordatorios"),
+                option("links", "No confiaría en los enlaces externos"),
+                option("hard_to_use", "Es difícil de leer o utilizar"),
+                option("language_access", "Problemas de idioma o accesibilidad"),
+                option("privacy", "Preocupaciones sobre la privacidad"),
+                option("not_interested", "No me interesa asistir a eventos musicales"),
+                option("nothing", "Nada me impediría utilizarlo"),
+                option("other", "Otra", { other: true }),
+              ],
+            },
+            {
+              id: "q14_impact",
+              type: "matrix",
+              title: "¿Hasta qué punto estás de acuerdo con estos posibles efectos?",
+              required: true,
+              rows: [
+                option("discover", "CSMV Notice Board me ayudaría a descubrir actuaciones de estudiantes."),
+                option("attendance", "Haría más probable que asistiera a la actuación de otro estudiante."),
+                option("audience", "Daría al alumnado que actúa una forma mejor de llegar al público."),
+                option("school_awareness", "Mejoraría el conocimiento de la actividad musical del centro."),
+                option("city_scene", "Conectaría al alumnado con la escena musical de València."),
+              ],
+            },
+          ],
+          [
+            {
+              id: "q15_submit",
+              type: "single",
+              title: "Si tuvieras un evento que cumpliera los requisitos, ¿qué probabilidad habría de que lo enviaras?",
+              required: true,
+              options: [
+                option("definitely_not", "Seguro que no"),
+                option("probably_not", "Probablemente no"),
+                option("not_sure", "No lo sé"),
+                option("probably_would", "Probablemente sí"),
+                option("definitely_would", "Seguro que sí"),
+                option("not_applicable", "No se aplica: no tengo previsto promocionar un evento"),
+              ],
+            },
+            {
+              id: "p1_contact",
+              branch: "promoter",
+              type: "scale",
+              title:
+                "El formulario actual pide tu nombre y correo. Solo los vería el equipo de revisión. ¿Hasta qué punto te sentirías a gusto facilitándolos?",
+              required: true,
+              low: "Muy incómodo",
+              high: "Muy cómodo",
+              labels: ["Muy incómodo", "Incómodo", "Ni cómodo ni incómodo", "Cómodo", "Muy cómodo"],
+              extras: [option("depends", "Depende de quién revise los envíos")],
+            },
+            {
+              id: "p2_submission_help",
+              branch: "promoter",
+              type: "multi",
+              title: "¿Qué facilitaría el envío de un evento?",
+              help: "Elige hasta tres opciones.",
+              required: true,
+              max: 3,
+              options: [
+                option("mobile_form", "Un formulario breve y adaptado al móvil"),
+                option("privacy", "Una explicación clara del uso de mis datos"),
+                option("receipt", "Confirmación de que se ha recibido mi envío"),
+                option("decision", "Aviso de aprobación o rechazo"),
+                option("reason", "Una explicación si se rechaza"),
+                option("edit_cancel", "Poder editar o cancelar un evento"),
+                option("poster", "Subir mi cartel o utilizar una plantilla"),
+                option("review_time", "Un plazo de revisión garantizado"),
+                option("school_help", "Inicio de sesión con la cuenta del centro o ayuda de un representante del alumnado"),
+              ],
+            },
+            {
+              id: "p3_review_time",
+              branch: "promoter",
+              type: "single",
+              title: "¿Cuál sería un plazo máximo razonable para la revisión?",
+              required: true,
+              options: [
+                option("same_day", "El mismo día lectivo"),
+                option("one_two_days", "En uno o dos días"),
+                option("three_days", "En un máximo de tres días lectivos"),
+                option("one_week", "En una semana"),
+                option("no_preference", "Sin preferencia"),
+              ],
+            },
+            {
+              id: "p4_reviewer",
+              branch: "promoter",
+              type: "single",
+              title: "¿Quién debería revisar los eventos enviados?",
+              required: true,
+              options: [
+                option("students", "Un equipo de estudiantes con formación"),
+                option("staff", "Personal del centro"),
+                option("mixed", "Un equipo mixto de estudiantes y personal"),
+                option("student_council", "El consejo de estudiantes"),
+                option("no_preference", "Sin preferencia"),
+                option("other", "Otra opción", { other: true }),
+              ],
+            },
+            {
+              id: "q16_pilot",
+              type: "scale",
+              title: "¿Apoyarías una prueba piloto de cuatro a seis semanas de CSMV Notice Board?",
+              required: true,
+              low: "Seguro que no",
+              high: "Seguro que sí",
+              labels: ["Seguro que no", "Probablemente no", "No lo sé", "Probablemente sí", "Seguro que sí"],
+            },
+            {
+              id: "q17_testing",
+              type: "single",
+              title: "¿Te ofrecerías para ayudar a probar las primeras versiones de CSMV Notice Board?",
+              help: "Si eliges Sí o Quizá, aparecerá un consentimiento separado para facilitar tu correo.",
+              required: true,
+              options: [
+                option("yes", "Sí, me gustaría ayudar a probarlo"),
+                option("maybe", "Quizá, me gustaría recibir más información"),
+                option("no", "No, por ahora"),
+              ],
+            },
+            {
+              id: "tester_contact",
+              branch: "tester",
+              type: "tester",
+              title: "¿En qué correo puede contactarte el equipo para las pruebas?",
+              help: "Este contacto se guarda separado de tu respuesta anónima.",
+              required: true,
+            },
+            {
+              id: "q18_comment",
+              type: "textarea",
+              title: "¿Cuál es el aspecto más importante que debería tener en cuenta el equipo del proyecto?",
+              help: "Opcional. No incluyas nombres ni otros datos personales.",
+              required: false,
+              maxLength: 600,
+            },
+          ],
+        ];
+
+        const VALENCIAN_QUESTION_COPY = {
+          q1_year: {
+            title: "En quin curs estàs?",
+            options: {
+              year_1: "Primer curs",
+              year_2: "Segon curs",
+              year_3: "Tercer curs",
+              year_4: "Quart curs",
+              postgraduate_other: "Postgrau o altres estudis",
+              prefer_not: "Preferisc no dir-ho",
+            },
+          },
+          q2_activity: {
+            title: "Quines d'estes activitats has fet durant els últims sis mesos?",
+            help: "Tria totes les opcions que corresponguen.",
+            options: {
+              attended_student: "He assistit a l'actuació d'un altre estudiant",
+              performed: "He actuat en una actuació, un recital, una sessió de jam o un concert",
+              organised: "He organitzat o promocionat una activitat musical",
+              looked_for_project: "He buscat una sessió de jam, una agrupació o un projecte musical",
+              attended_local: "He assistit a una activitat professional o comunitària a València",
+              none: "Cap d'estes",
+            },
+          },
+          q3_channels: {
+            title: "Per quins canals t'assabentes més sovint de les actuacions de l'alumnat i d'altres activitats musicals?",
+            help: "Tria'n fins a tres.",
+            options: {
+              friends: "Amics o companys de classe",
+              teachers: "Professorat",
+              group_chats: "Grups de WhatsApp, Telegram o altres xats de grup",
+              social: "Instagram, TikTok o altres xarxes socials",
+              school_channels: "Lloc web, portal o correu electrònic del centre",
+              posters: "Cartells pel centre",
+              venue_sites: "Llocs web de sales o de venda d'entrades",
+              artist_accounts: "Comptes dels intèrprets en xarxes socials",
+              usually_not: "Normalment no me n'assabente",
+              other: "Altres",
+            },
+          },
+          q4_too_late: {
+            title: "Durant els últims tres mesos, amb quina freqüència t'has assabentat massa tard d'una activitat a la qual potser hauries assistit?",
+            options: {
+              never: "Mai",
+              once: "Una vegada",
+              two_three: "Dues o tres vegades",
+              four_plus: "Quatre vegades o més",
+              do_not_look: "Normalment no busque este tipus d'activitats",
+              not_sure: "No ho sé",
+            },
+          },
+          q5_find_easy: {
+            title: "Com de fàcil et resulta trobar en un sol lloc activitats musicals de l'alumnat que t'interessen?",
+            low: "Molt difícil",
+            high: "Molt fàcil",
+            labels: ["Molt difícil", "Difícil", "Ni difícil ni fàcil", "Fàcil", "Molt fàcil"],
+            extras: { not_sure: "No ho sé" },
+          },
+          q6_check: {
+            title: "Amb quina probabilitat consultaries el CSMV Notice Board almenys una vegada durant una setmana lectiva normal?",
+            low: "Segur que no el consultaria",
+            high: "Segur que sí que el consultaria",
+            labels: ["Segur que no", "Probablement no", "No ho sé", "Probablement sí", "Segur que sí"],
+          },
+          q7_attend: {
+            title: "Si trobares una activitat que t'interessa al CSMV Notice Board, amb quina probabilitat et plantejaries seriosament assistir-hi?",
+            low: "Molt poc probable",
+            high: "Molt probable",
+            labels: ["Molt poc probable", "Poc probable", "No ho sé", "Probable", "Molt probable"],
+          },
+          q8_access: {
+            title: "Com accediries més probablement al CSMV Notice Board?",
+            help: "Tria'n fins a dues.",
+            options: {
+              school_portal: "Un enllaç en el lloc web del centre o en el portal de l'alumnat",
+              qr_posters: "Un codi QR en cartells repartits pel centre",
+              social: "Instagram o un altre compte en xarxes socials",
+              group_chats: "Grups de WhatsApp o Telegram",
+              email: "Un resum periòdic per correu electrònic",
+              notification: "Una notificació o un recordatori",
+              bookmark: "Un enllaç guardat o un marcador",
+              performer_link: "Un enllaç compartit per l'intèrpret",
+              other: "Altres",
+            },
+          },
+          q9_scope: {
+            title: "Quines activitats hauria d'incloure el CSMV Notice Board?",
+            options: {
+              student_only: "Només actuacions i activitats organitzades o protagonitzades per l'alumnat",
+              student_school: "Activitats de l'alumnat i concerts, recitals i classes magistrals oficials del centre",
+              student_school_local: "Activitats de l'alumnat i activitats oficials del centre, a més d'una selecció d'activitats locals de València",
+              any_valencia: "Qualsevol activitat musical rellevant a València",
+              not_sure: "No ho sé",
+            },
+          },
+          q10_types: {
+            title: "Quins tipus d'anuncis d'activitats et serien més útils?",
+            help: "Tria'n fins a quatre.",
+            options: {
+              student_gigs: "Concerts i actuacions de l'alumnat",
+              solo_recitals: "Recitals de solistes",
+              jams: "Sessions de jam i activitats de micròfon obert",
+              ensembles: "Agrupacions, orquestres, bandes o cors",
+              student_projects: "Composicions de l'alumnat o estrenes de projectes",
+              school_performances: "Actuacions oficials del centre",
+              masterclasses: "Classes magistrals i tallers",
+              local_events: "Una selecció d'activitats professionals o comunitàries",
+              free_events: "Activitats gratuïtes",
+              other: "Altres",
+            },
+          },
+          q11_information: {
+            title: "Quina informació és imprescindible abans de decidir si assistiràs a una activitat?",
+            help: "Tria'n fins a cinc.",
+            options: {
+              date_time: "Data i hora d'inici",
+              venue_map: "Lloc i mapa o indicacions per a arribar-hi",
+              performers: "Noms dels intèrprets o de l'agrupació",
+              description: "Gènere, programa o descripció de l'activitat",
+              free_paid: "Si és gratuïta o de pagament",
+              tickets: "Preu de l'entrada i enllaç per a reservar",
+              accessibility: "Informació sobre accessibilitat",
+              updates: "Informació sobre cancel·lacions o canvis d'horari",
+              last_checked: "Quan es va revisar la fitxa per última vegada",
+              origin: "Si és una activitat de l'alumnat, del centre o externa",
+            },
+          },
+          q12_features: {
+            title: "Quines funcions farien que utilitzares el CSMV Notice Board més sovint?",
+            help: "Tria'n fins a quatre.",
+            options: {
+              search: "Cerca per intèrpret, lloc o nom de l'activitat",
+              filters: "Filtres per gènere, tipus d'activitat, data, ubicació o preu",
+              calendar_view: "Vista per dates o calendari",
+              add_calendar: "Afegir al calendari",
+              alerts: "Recordatoris i avisos de cancel·lacions o canvis",
+              map: "Mapa i indicacions",
+              save_share: "Guardar o compartir activitats",
+              verified: "Una etiqueta de verificació o d'aprovació del centre",
+              languages: "Opcions en castellà, valencià i anglés",
+              report: "Una opció per a avisar d'informació incorrecta",
+            },
+          },
+          q13_barriers: {
+            title: "Què podria impedir que utilitzares el CSMV Notice Board?",
+            help: "Tria'n fins a tres.",
+            options: {
+              too_few: "No hi ha prou activitats que m'interessen",
+              outdated: "La informació podria estar desactualitzada o ser incorrecta",
+              forget: "Podria oblidar-me de consultar-lo",
+              existing_channels: "Preferisc els canals que ja utilitze",
+              no_reminders: "No ofereix recordatoris",
+              links: "No em fiaria dels enllaços externs",
+              hard_to_use: "És difícil de llegir o d'utilitzar",
+              language_access: "Problemes d'idioma o d'accessibilitat",
+              privacy: "Dubtes sobre la privacitat",
+              not_interested: "No m'interessa assistir a activitats musicals",
+              nothing: "Res no m'impediria utilitzar-lo",
+              other: "Altres",
+            },
+          },
+          q14_impact: {
+            title: "Fins a quin punt estàs d'acord amb estos possibles efectes?",
+            rows: {
+              discover: "El CSMV Notice Board m'ajudaria a descobrir actuacions de l'alumnat.",
+              attendance: "Faria més probable que assistira a l'actuació d'un altre estudiant.",
+              audience: "Donaria als estudiants que actuen una manera millor d'arribar al públic.",
+              school_awareness: "Faria més visible l'activitat musical del centre.",
+              city_scene: "Connectaria l'alumnat amb el conjunt de l'escena musical de València.",
+            },
+          },
+          q15_submit: {
+            title: "Si tingueres una activitat que complira els requisits, amb quina probabilitat l'enviaries al CSMV Notice Board?",
+            options: {
+              definitely_not: "Segur que no l'enviaria",
+              probably_not: "Probablement no l'enviaria",
+              not_sure: "No ho sé",
+              probably_would: "Probablement l'enviaria",
+              definitely_would: "Segur que l'enviaria",
+              not_applicable: "No és aplicable; no preveig promocionar cap activitat",
+            },
+          },
+          p1_contact: {
+            title: "El formulari actual et demana el nom i el correu electrònic. Només hi tindria accés l'equip de revisió. Fins a quin punt et sentiries còmode amb això?",
+            low: "Em resultaria molt incòmode",
+            high: "Em resultaria molt còmode",
+            labels: ["Em resultaria molt incòmode", "Em resultaria incòmode", "Ni còmode ni incòmode", "Em resultaria còmode", "Em resultaria molt còmode"],
+            extras: { depends: "Dependria de qui revisara les propostes" },
+          },
+          p2_submission_help: {
+            title: "Què faria més fàcil enviar una activitat?",
+            help: "Tria'n fins a tres.",
+            options: {
+              mobile_form: "Un formulari breu i adaptat al mòbil",
+              privacy: "Una explicació clara de com s'utilitza la meua informació",
+              receipt: "Una confirmació que la proposta s'ha rebut",
+              decision: "Una notificació d'aprovació o rebuig",
+              reason: "El motiu del rebuig",
+              edit_cancel: "La possibilitat d'editar o cancel·lar una activitat",
+              poster: "Poder pujar el meu cartell o utilitzar una plantilla preparada",
+              review_time: "Un termini de revisió garantit",
+              school_help: "Iniciar sessió amb el compte del centre o rebre ajuda d'un representant de l'alumnat",
+            },
+          },
+          p3_review_time: {
+            title: "Quin seria un termini màxim de revisió raonable?",
+            options: {
+              same_day: "El mateix dia lectiu",
+              one_two_days: "En un o dos dies",
+              three_days: "En un màxim de tres dies lectius",
+              one_week: "En una setmana",
+              no_preference: "No tinc preferència",
+            },
+          },
+          p4_reviewer: {
+            title: "Qui hauria de revisar les activitats enviades?",
+            options: {
+              students: "Un equip d'estudiants amb formació",
+              staff: "Personal del centre",
+              mixed: "Un equip mixt d'estudiants i personal del centre",
+              student_council: "El Consell d'Estudiants",
+              no_preference: "No tinc preferència",
+              other: "Altres",
+            },
+          },
+          q16_pilot: {
+            title: "Donaries suport a una prova pilot del CSMV Notice Board d'entre quatre i sis setmanes?",
+            low: "Segur que no",
+            high: "Segur que sí",
+            labels: ["Segur que no", "Probablement no", "No ho sé", "Probablement sí", "Segur que sí"],
+          },
+          q17_testing: {
+            title: "Voldries ajudar a provar les primeres versions del CSMV Notice Board?",
+            help: "Si tries «Sí» o «Potser», podràs facilitar el correu electrònic en un formulari separat.",
+            options: {
+              yes: "Sí, m'agradaria ajudar a provar-lo",
+              maybe: "Potser. M'agradaria rebre més informació.",
+              no: "No, ara per ara no",
+            },
+          },
+          tester_contact: {
+            title: "Quin correu electrònic pot utilitzar l'equip del projecte per a contactar amb tu sobre les proves?",
+            help: "Este contacte es guarda per separat de la resposta anònima a l'enquesta.",
+          },
+          q18_comment: {
+            title: "Quin és l'aspecte més important que hauria de tindre en compte l'equip del projecte?",
+            help: "Opcional. No inclogues noms ni cap altra dada personal.",
+          },
+        };
+
+        const steps = [
+          {
+            eyebrow: "Sección 1 · Situación actual",
+            title: "Tu actividad musical actual",
+            description: "Empecemos por lo que ocurre ahora antes de valorar la propuesta.",
+            concept: false,
+          },
+          {
+            eyebrow: "Sección 2 · Uso probable",
+            title: "Conoce CSMV Notice Board",
+            description: "Valora el tablón digital que se propone.",
+            concept: true,
+          },
+          {
+            eyebrow: "Sección 3 · Prioridades",
+            title: "¿Qué haría que mereciera la pena utilizarlo?",
+            description: "Elige los contenidos, la información y las funciones que deberían tener prioridad.",
+            concept: false,
+          },
+          {
+            eyebrow: "Sección 4 · Participación y prueba piloto",
+            title: "¿Ayudarías a ponerlo en marcha?",
+            description: "Cuéntanos qué opinas sobre publicar eventos, revisar envíos y probar la idea.",
+            concept: false,
+          },
+        ];
+
+        const VALENCIAN_STEPS = [
+          {
+            eyebrow: "Secció 1 · Situació actual",
+            title: "La teua activitat musical actual",
+            description: "Comencem pel que passa ara abans de valorar la proposta.",
+            concept: false,
+          },
+          {
+            eyebrow: "Secció 2 · Ús probable",
+            title: "Coneix el CSMV Notice Board",
+            description: "Valora el tauler digital que es proposa.",
+            concept: true,
+          },
+          {
+            eyebrow: "Secció 3 · Prioritats",
+            title: "Què faria que valguera la pena utilitzar-lo?",
+            description: "Tria els continguts, la informació i les funcions que haurien de tindre prioritat.",
+            concept: false,
+          },
+          {
+            eyebrow: "Secció 4 · Col·laboració i prova pilot",
+            title: "Ajudaries a fer-lo realitat?",
+            description: "Parla'ns de la publicació d'activitats, la revisió de propostes i les proves de la idea.",
+            concept: false,
+          },
+        ];
+
+        function createSubmissionToken() {
+          return crypto.randomUUID();
+        }
+
+        let state = {
+          version: VERSION,
+          stepIndex: 0,
+          answers: {},
+          otherText: {},
+          submissionToken: createSubmissionToken(),
+          startedAt: null,
+          completedAt: null,
+          responseId: null,
+        };
+
+        let testerState = {
+          email: "",
+          consent: false,
+        };
+
+        const elements = {
+          intro: document.getElementById("intro-screen"),
+          survey: document.getElementById("survey-screen"),
+          done: document.getElementById("done-screen"),
+          progressWrap: document.getElementById("progress-wrap"),
+          progressLabel: document.getElementById("progress-label"),
+          progressPercent: document.getElementById("progress-percent"),
+          progressTrack: document.getElementById("progress-track"),
+          progressBar: document.getElementById("progress-bar"),
+          consent: document.getElementById("consent-checkbox"),
+          start: document.getElementById("start-button"),
+          resumePanel: document.getElementById("resume-panel"),
+          consentPanel: document.getElementById("consent-panel"),
+          resume: document.getElementById("resume-button"),
+          discard: document.getElementById("discard-button"),
+          sectionEyebrow: document.getElementById("section-eyebrow"),
+          sectionTitle: document.getElementById("section-title"),
+          sectionDescription: document.getElementById("section-description"),
+          conceptCard: document.getElementById("concept-card"),
+          questions: document.getElementById("questions"),
+          summary: document.getElementById("validation-summary"),
+          summaryMessage: document.getElementById("validation-message"),
+          back: document.getElementById("back-button"),
+          next: document.getElementById("next-button"),
+          saveNote: document.getElementById("save-note"),
+          summaryGrid: document.getElementById("summary-grid"),
+          copyId: document.getElementById("copy-id-button"),
+          restart: document.getElementById("restart-button"),
+          doneTitle: document.getElementById("done-title"),
+          responseId: document.getElementById("response-id"),
+          live: document.getElementById("live-region"),
+        };
+
+        function applyLanguage({ announceChange = false } = {}) {
+          document.documentElement.lang = currentLanguage === "va" ? "ca-valencia" : "es";
+          document.title = copy("documentTitle");
+          document.querySelector('meta[name="description"]')?.setAttribute("content", copy("metaDescription"));
+          document.getElementById("brand-link")?.setAttribute("aria-label", copy("brandAria"));
+          document.getElementById("language-switch")?.setAttribute("aria-label", copy("languageAria"));
+          document.getElementById("survey-stages")?.setAttribute("aria-label", copy("surveyStagesAria"));
+          document.querySelectorAll("[data-i18n]").forEach((node) => {
+            node.textContent = copy(node.dataset.i18n);
+          });
+          document.querySelectorAll("[data-language]").forEach((button) => {
+            const language = button.dataset.language;
+            button.setAttribute("aria-pressed", String(language === currentLanguage));
+            button.setAttribute("aria-label", language === "va" ? "Valencià" : "Español");
+            button.setAttribute("lang", language === "va" ? "ca-valencia" : "es");
+          });
+          elements.saveNote.innerHTML = copy("saveNoteHtml");
+          if (!elements.survey.hidden) renderStep({ focusHeading: false });
+          if (!elements.done.hidden) {
+            elements.copyId.textContent = copy("copyIdButton");
+            renderCompletionSummary();
+          }
+          try {
+            localStorage.setItem(LANGUAGE_KEY, currentLanguage);
+          } catch {
+            // The language still changes for the current page.
+          }
+          if (announceChange) announce(copy("languageChanged"));
+        }
+
+        function safeParse(value) {
+          try {
+            return JSON.parse(value);
+          } catch {
+            return null;
+          }
+        }
+
+        function loadSavedProgress() {
+          try {
+            const savedProgress = safeParse(localStorage.getItem(SAVED_PROGRESS_KEY));
+            if (!savedProgress || savedProgress.version !== VERSION || !savedProgress.answers) return null;
+            return {
+              ...state,
+              ...savedProgress,
+              stepIndex: Math.min(Math.max(Number(savedProgress.stepIndex) || 0, 0), steps.length - 1),
+              otherText: savedProgress.otherText || {},
+              submissionToken: savedProgress.submissionToken || createSubmissionToken(),
+              responseId: null,
+            };
+          } catch {
+            return null;
+          }
+        }
+
+        function saveProgress() {
+          try {
+            localStorage.setItem(SAVED_PROGRESS_KEY, JSON.stringify(state));
+            elements.saveNote.innerHTML = copy("saveNoteHtml");
+          } catch {
+            elements.saveNote.innerHTML = copy("saveUnavailableHtml");
+          }
+        }
+
+        function clearSurveyStorage() {
+          try {
+            localStorage.removeItem(SAVED_PROGRESS_KEY);
+            localStorage.removeItem(RESPONSE_KEY);
+          } catch {
+            // The survey still works without browser storage.
+          }
+        }
+
+        function escapeHtml(value) {
+          return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+        }
+
+        function promoterBranchVisible() {
+          return ["probably_not", "not_sure", "probably_would", "definitely_would"].includes(
+            state.answers.q15_submit,
+          );
+        }
+
+        function testerBranchVisible() {
+          return ["yes", "maybe"].includes(state.answers.q17_testing);
+        }
+
+        function localizeQuestion(question) {
+          if (currentLanguage !== "va") return question;
+          const translation = VALENCIAN_QUESTION_COPY[question.id];
+          if (!translation) return question;
+          const localized = { ...question, ...translation };
+          if (question.options) {
+            localized.options = question.options.map((item) => ({
+              ...item,
+              label: translation.options?.[item.value] ?? item.label,
+            }));
+          }
+          if (question.extras) {
+            localized.extras = question.extras.map((item) => ({
+              ...item,
+              label: translation.extras?.[item.value] ?? item.label,
+            }));
+          }
+          if (question.rows) {
+            localized.rows = question.rows.map((item) => ({
+              ...item,
+              label: translation.rows?.[item.value] ?? item.label,
+            }));
+          }
+          return localized;
+        }
+
+        function visibleQuestionsForStep(stepIndex) {
+          return questionsByStep[stepIndex]
+            .filter((question) => {
+              if (question.branch === "promoter") return promoterBranchVisible();
+              if (question.branch === "tester") return testerBranchVisible();
+              return true;
+            })
+            .map(localizeQuestion);
+        }
+
+        function allQuestions() {
+          return questionsByStep.flat();
+        }
+
+        function findQuestion(id) {
+          const question = allQuestions().find((item) => item.id === id);
+          return question ? localizeQuestion(question) : null;
+        }
+
+        function questionLabel(question) {
+          return question.title.replace(/\s+/g, " ").trim();
+        }
+
+        function choiceLabel(question, value) {
+          if (value === undefined || value === null || value === "") return copy("notAnswered");
+          if (question.type === "scale") {
+            if (/^[1-5]$/.test(String(value))) return question.labels[Number(value) - 1];
+            return question.extras?.find((item) => item.value === value)?.label || String(value);
+          }
+          return question.options?.find((item) => item.value === value)?.label || String(value);
+        }
+
+        function answerLabel(question, answer) {
+          if (question.type === "multi") {
+            if (!Array.isArray(answer) || !answer.length) return copy("notAnswered");
+            return answer
+              .map((value) => {
+                const base = choiceLabel(question, value);
+                return value === "other" && state.otherText[question.id]
+                  ? `${base}: ${state.otherText[question.id]}`
+                  : base;
+              })
+              .join(" | ");
+          }
+          if (question.type === "matrix") {
+            if (!answer || typeof answer !== "object") return copy("notAnswered");
+            return question.rows
+              .map((row) => `${row.label}: ${scaleAgreementLabel(answer[row.value])}`)
+              .join(" | ");
+          }
+          if (question.type === "textarea") return String(answer || copy("notAnswered"));
+          const base = choiceLabel(question, answer);
+          return answer === "other" && state.otherText[question.id]
+            ? `${base}: ${state.otherText[question.id]}`
+            : base;
+        }
+
+        function scaleAgreementLabel(value) {
+          const labels = copy("agreementLabels");
+          return labels[Number(value) - 1] || copy("notAnswered");
+        }
+
+        function announce(message) {
+          elements.live.textContent = "";
+          window.setTimeout(() => {
+            elements.live.textContent = message;
+          }, 20);
+        }
+
+        function renderSingle(question, index) {
+          const answer = state.answers[question.id];
+          const options = question.options
+            .map((item) => {
+              const checked = answer === item.value ? " checked" : "";
+              return `
+                <label class="choice radio">
+                  <input type="radio" name="${question.id}" value="${item.value}"${checked} />
+                  <span class="control-mark" aria-hidden="true"></span>
+                  <span class="choice-text">${escapeHtml(item.label)}</span>
+                </label>
+              `;
+            })
+            .join("");
+          const showOther = answer === "other";
+          return questionFrame(
+            question,
+            index,
+            `<div class="choice-grid">${options}</div>${
+              question.options.some((item) => item.other)
+                ? `<input class="other-input" data-other-for="${question.id}" type="text" maxlength="120" placeholder="${escapeHtml(copy("otherPlaceholder"))}" value="${escapeHtml(state.otherText[question.id] || "")}"${showOther ? "" : " hidden"} />`
+                : ""
+            }`,
+          );
+        }
+
+        function renderMulti(question, index) {
+          const answer = Array.isArray(state.answers[question.id]) ? state.answers[question.id] : [];
+          const countText = question.max
+            ? formatCopy("selectedLimited", { count: answer.length, max: question.max })
+            : formatCopy("selected", { count: answer.length });
+          const options = question.options
+            .map((item) => {
+              const checked = answer.includes(item.value) ? " checked" : "";
+              return `
+                <label class="choice checkbox">
+                  <input type="checkbox" name="${question.id}" value="${item.value}"${checked} />
+                  <span class="control-mark" aria-hidden="true"></span>
+                  <span class="choice-text">${escapeHtml(item.label)}</span>
+                </label>
+              `;
+            })
+            .join("");
+          const showOther = answer.includes("other");
+          return questionFrame(
+            question,
+            index,
+            `<p class="question-help" id="${question.id}-count" aria-live="polite">${countText}</p>
+             <div class="choice-grid">${options}</div>${
+               question.options.some((item) => item.other)
+                 ? `<input class="other-input" data-other-for="${question.id}" type="text" maxlength="120" placeholder="${escapeHtml(copy("otherPlaceholder"))}" value="${escapeHtml(state.otherText[question.id] || "")}"${showOther ? "" : " hidden"} />`
+                 : ""
+             }`,
+          );
+        }
+
+        function scaleMarkup(question, name, answer, includeLabels = true) {
+          const options = [1, 2, 3, 4, 5]
+            .map((value) => {
+              const checked = String(answer) === String(value) ? " checked" : "";
+              const accessibleLabel = question.labels[value - 1];
+              return `
+                <label class="scale-option" title="${escapeHtml(accessibleLabel)}">
+                  <input type="radio" name="${name}" value="${value}" aria-label="${escapeHtml(accessibleLabel)}"${checked} />
+                  <span class="scale-dot" aria-hidden="true"></span>
+                </label>
+              `;
+            })
+            .join("");
+          const labels = includeLabels
+            ? `<div class="scale-labels" aria-hidden="true">${question.labels.map((label) => `<span>${escapeHtml(label)}</span>`).join("")}</div>`
+            : "";
+          const extras = question.extras?.length
+            ? `<div class="not-sure-row">${question.extras
+                .map((item) => {
+                  const checked = answer === item.value ? " checked" : "";
+                  return `<label class="not-sure-choice"><input type="radio" name="${name}" value="${item.value}"${checked} /> ${escapeHtml(item.label)}</label>`;
+                })
+                .join("")}</div>`
+            : "";
+          return `
+            <div class="scale-wrap">
+              <div class="scale-endpoints" aria-hidden="true"><span>${escapeHtml(question.low)}</span><span>${escapeHtml(question.high)}</span></div>
+              <div class="scale-options">${options}</div>
+              ${labels}
+              ${extras}
+            </div>
+          `;
+        }
+
+        function renderScale(question, index) {
+          return questionFrame(question, index, scaleMarkup(question, question.id, state.answers[question.id]));
+        }
+
+        function renderMatrix(question, index) {
+          const answer = state.answers[question.id] || {};
+          const agreementLabels = copy("agreementLabels");
+          const agreementQuestion = {
+            low: agreementLabels[0],
+            high: agreementLabels[4],
+            labels: agreementLabels,
+          };
+          const rows = question.rows
+            .map(
+              (row) => `
+                <div class="matrix-row" data-matrix-row="${row.value}">
+                  <span class="matrix-statement" id="${question.id}-${row.value}-label">${escapeHtml(row.label)}</span>
+                  <div role="group" aria-labelledby="${question.id}-${row.value}-label">
+                    ${scaleMarkup(agreementQuestion, `${question.id}__${row.value}`, answer[row.value], false)}
+                  </div>
+                </div>
+              `,
+            )
+            .join("");
+          return questionFrame(question, index, `<div class="matrix">${rows}</div>`);
+        }
+
+        function renderTextarea(question, index) {
+          const answer = String(state.answers[question.id] || "");
+          return questionFrame(
+            question,
+            index,
+            `<div class="textarea-wrap">
+              <textarea id="${question.id}-input" name="${question.id}" maxlength="${question.maxLength}" placeholder="${escapeHtml(copy("textPlaceholder"))}">${escapeHtml(answer)}</textarea>
+              <p class="text-counter" id="${question.id}-counter">${answer.length} / ${question.maxLength}</p>
+            </div>`,
+          );
+        }
+
+        function renderTesterContact(question, index) {
+          return questionFrame(
+            question,
+            index,
+            `<div class="tester-contact-panel">
+              <label class="email-label" for="tester-email">${escapeHtml(copy("emailLabel"))}</label>
+              <input
+                class="email-input"
+                id="tester-email"
+                name="tester-email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                maxlength="160"
+                placeholder="${escapeHtml(copy("emailPlaceholder"))}"
+                value="${escapeHtml(testerState.email)}"
+              />
+              <label class="tester-consent">
+                <input id="tester-consent" type="checkbox"${testerState.consent ? " checked" : ""} />
+                <span>${escapeHtml(copy("testerConsent"))}</span>
+              </label>
+            </div>`,
+          );
+        }
+
+        function questionFrame(question, index, body) {
+          const requiredText = question.required ? copy("required") : copy("optional");
+          return `
+            <fieldset class="question" id="question-${question.id}" data-question-id="${question.id}">
+              <legend>
+                <span class="question-number">${escapeHtml(copy("question"))} ${index + 1} · ${escapeHtml(requiredText)}</span>
+                ${escapeHtml(question.title)}
+              </legend>
+              ${question.help ? `<p class="question-help">${escapeHtml(question.help)}</p>` : ""}
+              ${body}
+              <p class="question-error" id="${question.id}-error" hidden></p>
+            </fieldset>
+          `;
+        }
+
+        function renderQuestion(question, index) {
+          if (question.type === "single") return renderSingle(question, index);
+          if (question.type === "multi") return renderMulti(question, index);
+          if (question.type === "scale") return renderScale(question, index);
+          if (question.type === "matrix") return renderMatrix(question, index);
+          if (question.type === "textarea") return renderTextarea(question, index);
+          if (question.type === "tester") return renderTesterContact(question, index);
+          return "";
+        }
+
+        function renderStep({ focusHeading = true } = {}) {
+          const step = (currentLanguage === "va" ? VALENCIAN_STEPS : steps)[state.stepIndex];
+          const visible = visibleQuestionsForStep(state.stepIndex);
+          elements.next.disabled = false;
+          elements.sectionEyebrow.textContent = step.eyebrow;
+          elements.sectionTitle.textContent = step.title;
+          elements.sectionDescription.textContent = step.description;
+          elements.conceptCard.hidden = !step.concept;
+          elements.questions.innerHTML = visible.map(renderQuestion).join("");
+          elements.back.disabled = state.stepIndex === 0;
+          elements.next.textContent = state.stepIndex === steps.length - 1 ? copy("finishButton") : copy("nextButton");
+          elements.summary.hidden = true;
+          updateProgress();
+          attachQuestionListeners();
+          saveProgress();
+          if (focusHeading) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.setTimeout(() => elements.sectionTitle.focus({ preventScroll: true }), 50);
+          }
+        }
+
+        function attachQuestionListeners() {
+          elements.questions.querySelectorAll('input[type="radio"]').forEach((input) => {
+            input.addEventListener("change", handleRadioChange);
+          });
+          elements.questions.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+            input.addEventListener("change", handleCheckboxChange);
+          });
+          elements.questions.querySelectorAll("textarea").forEach((textarea) => {
+            textarea.addEventListener("input", handleTextareaInput);
+          });
+          elements.questions.querySelectorAll("[data-other-for]").forEach((input) => {
+            input.addEventListener("input", () => {
+              state.otherText[input.dataset.otherFor] = input.value;
+              saveProgress();
+            });
+          });
+          const testerEmail = document.getElementById("tester-email");
+          const testerConsent = document.getElementById("tester-consent");
+          testerEmail?.addEventListener("input", (event) => {
+            testerState.email = event.target.value;
+            clearQuestionError("tester_contact");
+          });
+          testerConsent?.addEventListener("change", (event) => {
+            testerState.consent = event.target.checked;
+            clearQuestionError("tester_contact");
+          });
+        }
+
+        function handleRadioChange(event) {
+          const input = event.target;
+          if (input.name.includes("__")) {
+            const [questionId, rowId] = input.name.split("__");
+            state.answers[questionId] = { ...(state.answers[questionId] || {}), [rowId]: input.value };
+            clearQuestionError(questionId);
+          } else {
+            state.answers[input.name] = input.value;
+            clearQuestionError(input.name);
+            const otherInput = elements.questions.querySelector(`[data-other-for="${input.name}"]`);
+            if (otherInput) otherInput.hidden = input.value !== "other";
+
+            if (input.name === "q15_submit") {
+              if (!promoterBranchVisible()) {
+                ["p1_contact", "p2_submission_help", "p3_review_time", "p4_reviewer"].forEach((id) => {
+                  delete state.answers[id];
+                  delete state.otherText[id];
+                });
+              }
+              saveProgress();
+              renderStep({ focusHeading: false });
+              const q15 = document.getElementById("question-q15_submit");
+              q15?.scrollIntoView({ block: "center" });
+              return;
+            }
+            if (input.name === "q17_testing") {
+              if (!testerBranchVisible()) {
+                testerState = { email: "", consent: false };
+              }
+              saveProgress();
+              renderStep({ focusHeading: false });
+              document.getElementById("question-q17_testing")?.scrollIntoView({ block: "center" });
+              return;
+            }
+          }
+          saveProgress();
+        }
+
+        function handleCheckboxChange(event) {
+          const input = event.target;
+          const question = findQuestion(input.name);
+          let values = Array.isArray(state.answers[input.name]) ? [...state.answers[input.name]] : [];
+          const exclusive = question.exclusive || [];
+
+          if (input.checked) {
+            if (exclusive.includes(input.value)) {
+              values = [input.value];
+              elements.questions
+                .querySelectorAll(`input[name="${input.name}"]`)
+                .forEach((checkbox) => {
+                  checkbox.checked = checkbox.value === input.value;
+                });
+            } else {
+              values = values.filter((value) => !exclusive.includes(value));
+              elements.questions
+                .querySelectorAll(`input[name="${input.name}"]`)
+                .forEach((checkbox) => {
+                  if (exclusive.includes(checkbox.value)) checkbox.checked = false;
+                });
+              if (question.max && values.length >= question.max) {
+                input.checked = false;
+                announce(formatCopy("limitAnnouncement", { max: question.max }));
+                showQuestionHint(input.name, formatCopy("limitHint", { max: question.max }));
+                return;
+              }
+              if (!values.includes(input.value)) values.push(input.value);
+            }
+          } else {
+            values = values.filter((value) => value !== input.value);
+          }
+
+          state.answers[input.name] = values;
+          clearQuestionError(input.name);
+          const count = document.getElementById(`${input.name}-count`);
+          if (count) {
+            count.textContent = question.max
+              ? formatCopy("selectedLimited", { count: values.length, max: question.max })
+              : formatCopy("selected", { count: values.length });
+          }
+          const otherInput = elements.questions.querySelector(`[data-other-for="${input.name}"]`);
+          if (otherInput) otherInput.hidden = !values.includes("other");
+          saveProgress();
+        }
+
+        function handleTextareaInput(event) {
+          const textarea = event.target;
+          state.answers[textarea.name] = textarea.value;
+          const question = findQuestion(textarea.name);
+          const counter = document.getElementById(`${textarea.name}-counter`);
+          if (counter) counter.textContent = `${textarea.value.length} / ${question.maxLength}`;
+          saveProgress();
+        }
+
+        function showQuestionHint(id, message) {
+          const error = document.getElementById(`${id}-error`);
+          if (!error) return;
+          error.textContent = message;
+          error.hidden = false;
+        }
+
+        function clearQuestionError(id) {
+          const question = document.getElementById(`question-${id}`);
+          const error = document.getElementById(`${id}-error`);
+          question?.classList.remove("has-error");
+          if (error) {
+            error.hidden = true;
+            error.textContent = "";
+          }
+          elements.summary.hidden = true;
+        }
+
+        function questionComplete(question) {
+          if (!question.required) return true;
+          if (question.type === "tester") {
+            const emailInput = document.getElementById("tester-email");
+            return Boolean(testerState.consent && testerState.email.trim() && emailInput?.checkValidity());
+          }
+          const answer = state.answers[question.id];
+          if (question.type === "multi") return Array.isArray(answer) && answer.length > 0;
+          if (question.type === "matrix") {
+            return Boolean(answer) && question.rows.every((row) => answer[row.value]);
+          }
+          return answer !== undefined && answer !== null && String(answer).trim() !== "";
+        }
+
+        function validateStep() {
+          const visible = visibleQuestionsForStep(state.stepIndex);
+          const incomplete = visible.filter((question) => !questionComplete(question));
+          elements.questions.querySelectorAll(".question").forEach((node) => node.classList.remove("has-error"));
+          elements.questions.querySelectorAll(".question-error").forEach((node) => {
+            node.hidden = true;
+            node.textContent = "";
+          });
+
+          if (!incomplete.length) {
+            elements.summary.hidden = true;
+            return true;
+          }
+
+          incomplete.forEach((question) => {
+            const fieldset = document.getElementById(`question-${question.id}`);
+            const error = document.getElementById(`${question.id}-error`);
+            fieldset?.classList.add("has-error");
+            if (error) {
+              error.textContent =
+                question.type === "matrix"
+                  ? copy("matrixError")
+                  : question.type === "tester"
+                    ? copy("testerError")
+                  : copy("answerError");
+              error.hidden = false;
+            }
+          });
+
+          elements.summaryMessage.textContent =
+            incomplete.length === 1
+              ? copy("oneMissing")
+              : formatCopy("manyMissing", { count: incomplete.length });
+          elements.summary.hidden = false;
+          elements.summary.focus();
+          window.setTimeout(() => {
+            document.getElementById(`question-${incomplete[0].id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+          announce(elements.summaryMessage.textContent);
+          return false;
+        }
+
+        function updateProgress() {
+          const percent = Math.round(((state.stepIndex + 1) / steps.length) * 100);
+          elements.progressLabel.textContent = formatCopy("progress", {
+            current: state.stepIndex + 1,
+            total: steps.length,
+          });
+          elements.progressPercent.textContent = `${percent}%`;
+          elements.progressBar.style.width = `${percent}%`;
+          elements.progressTrack.setAttribute("aria-valuenow", String(percent));
+        }
+
+        function beginSurvey(resume = false) {
+          if (!resume) {
+            state.startedAt = new Date().toISOString();
+            state.stepIndex = 0;
+          }
+          elements.intro.hidden = true;
+          elements.done.hidden = true;
+          elements.survey.hidden = false;
+          elements.progressWrap.hidden = false;
+          renderStep();
+        }
+
+        async function finishSurvey() {
+          state.completedAt = new Date().toISOString();
+          elements.next.disabled = true;
+          elements.next.textContent = copy("saving");
+          elements.summary.hidden = true;
+          let anonymousResponseSaved = false;
+          try {
+            const response = await fetch("/api/survey", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({
+                version: state.version,
+                submissionToken: state.submissionToken,
+                answers: state.answers,
+                otherText: state.otherText,
+                startedAt: state.startedAt,
+                completedAt: state.completedAt,
+              }),
+            });
+            const result = await response.json();
+            if (!response.ok || !result.responseId) {
+              throw new Error(copy("saveError"));
+            }
+            state.responseId = result.responseId;
+            anonymousResponseSaved = true;
+
+            if (testerBranchVisible()) {
+              const testerResponse = await fetch("/api/survey/testers", {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                  email: testerState.email.trim(),
+                  interest: state.answers.q17_testing,
+                  consent: testerState.consent,
+                  consentAt: new Date().toISOString(),
+                }),
+              });
+              await testerResponse.json();
+              if (!testerResponse.ok) {
+                throw new Error(copy("testerSaveError"));
+              }
+            }
+
+            try {
+              localStorage.setItem(RESPONSE_KEY, JSON.stringify(state));
+              localStorage.removeItem(SAVED_PROGRESS_KEY);
+            } catch {
+              // The server already saved the response; local browser storage is optional.
+            }
+          } catch (error) {
+            const message =
+              error instanceof Error
+                ? error.message
+                : copy("connectionError");
+            elements.summaryMessage.textContent = anonymousResponseSaved
+              ? formatCopy("partialSaveError", { id: state.responseId, message })
+              : message;
+            elements.summary.hidden = false;
+            elements.summary.focus();
+            elements.next.disabled = false;
+            elements.next.textContent = copy("retryButton");
+            if (!anonymousResponseSaved) saveProgress();
+            return;
+          }
+          elements.survey.hidden = true;
+          elements.progressWrap.hidden = true;
+          elements.done.hidden = false;
+          elements.responseId.textContent = state.responseId;
+          renderCompletionSummary();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.setTimeout(() => elements.doneTitle.focus({ preventScroll: true }), 50);
+        }
+
+        function renderCompletionSummary() {
+          const cards = [
+            [copy("weeklySummary"), answerLabel(findQuestion("q6_check"), state.answers.q6_check)],
+            [copy("attendanceSummary"), answerLabel(findQuestion("q7_attend"), state.answers.q7_attend)],
+            [copy("pilotSummary"), answerLabel(findQuestion("q16_pilot"), state.answers.q16_pilot)],
+          ];
+          elements.summaryGrid.innerHTML = cards
+            .map(
+              ([label, value]) => `
+                <article class="summary-card">
+                  <span>${escapeHtml(label)}</span>
+                  <strong>${escapeHtml(value)}</strong>
+                </article>
+              `,
+            )
+            .join("");
+        }
+
+        async function copyResponseId() {
+          if (!state.responseId) return;
+          try {
+            await navigator.clipboard.writeText(state.responseId);
+            announce(copy("copiedAnnouncement"));
+            elements.copyId.textContent = copy("copiedButton");
+            window.setTimeout(() => {
+              elements.copyId.textContent = copy("copyIdButton");
+            }, 1800);
+          } catch {
+            announce(formatCopy("idAnnouncement", { id: state.responseId }));
+          }
+        }
+
+        function resetSurvey() {
+          const confirmed = window.confirm(copy("resetConfirm"));
+          if (!confirmed) return;
+          clearSurveyStorage();
+          state = {
+            version: VERSION,
+            stepIndex: 0,
+            answers: {},
+            otherText: {},
+            submissionToken: createSubmissionToken(),
+            startedAt: null,
+            completedAt: null,
+            responseId: null,
+          };
+          testerState = { email: "", consent: false };
+          elements.consent.checked = false;
+          elements.start.disabled = true;
+          elements.done.hidden = true;
+          elements.survey.hidden = true;
+          elements.progressWrap.hidden = true;
+          elements.resumePanel.hidden = true;
+          elements.consentPanel.hidden = false;
+          elements.intro.hidden = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          document.getElementById("intro-title").focus?.();
+        }
+
+        elements.consent.addEventListener("change", () => {
+          elements.start.disabled = !elements.consent.checked;
+        });
+
+        elements.start.addEventListener("click", () => beginSurvey(false));
+        elements.resume.addEventListener("click", () => beginSurvey(true));
+        elements.discard.addEventListener("click", () => {
+          if (!window.confirm(copy("discardConfirm"))) return;
+          clearSurveyStorage();
+          state = {
+            version: VERSION,
+            stepIndex: 0,
+            answers: {},
+            otherText: {},
+            submissionToken: createSubmissionToken(),
+            startedAt: null,
+            completedAt: null,
+            responseId: null,
+          };
+          testerState = { email: "", consent: false };
+          elements.resumePanel.hidden = true;
+          elements.consentPanel.hidden = false;
+          elements.consent.focus();
+        });
+
+        elements.back.addEventListener("click", () => {
+          if (state.stepIndex === 0) return;
+          state.stepIndex -= 1;
+          renderStep();
+        });
+
+        elements.next.addEventListener("click", () => {
+          if (!validateStep()) return;
+          if (state.stepIndex === steps.length - 1) {
+            void finishSurvey();
+            return;
+          }
+          state.stepIndex += 1;
+          renderStep();
+        });
+
+        elements.copyId.addEventListener("click", () => void copyResponseId());
+        elements.restart.addEventListener("click", resetSurvey);
+        document.querySelectorAll("[data-language]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const language = button.dataset.language;
+            if (!language || language === currentLanguage) return;
+            currentLanguage = language;
+            applyLanguage({ announceChange: true });
+          });
+        });
+
+        const savedProgress = loadSavedProgress();
+        if (savedProgress) {
+          state = savedProgress;
+          elements.resumePanel.hidden = false;
+          elements.consentPanel.hidden = true;
+        }
+        applyLanguage();
+      })();
+    </script>
+  </body>
+</html>

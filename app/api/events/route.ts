@@ -16,7 +16,7 @@ const allowedImageTypes = new Map([
 function storageMessage(error: unknown) {
   const message = error instanceof Error ? error.message : "Error desconocido";
   return message.includes("no such table")
-    ? "El Gig Board todavía se está preparando. Inténtalo de nuevo en unos minutos."
+    ? "La cartelera todavía se está preparando. Inténtalo de nuevo en unos minutos."
     : "No hemos podido guardar el bolo. Inténtalo de nuevo.";
 }
 
@@ -55,7 +55,7 @@ export async function GET() {
         tags: parseStoredTags(row.tags),
         origin: "student",
         url: row.eventUrl ?? undefined,
-        sourceLabel: "Gig de estudiante",
+        sourceLabel: "Bolo estudiantil",
         thumbnailUrl:
           row.thumbnailType === "custom"
             ? `/api/media/${row.id}`

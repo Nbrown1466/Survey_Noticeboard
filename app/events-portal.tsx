@@ -4,20 +4,31 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   ExternalLink,
   ImagePlus,
   Loader2,
   MapPin,
+  Pause,
+  Play,
   Plus,
   RotateCcw,
   Search,
   ShieldCheck,
-  Sparkles,
+  SlidersHorizontal,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/site-header";
+import { OpportunityBoard } from "@/components/opportunity-board";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
@@ -39,7 +50,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { currentValenciaDate } from "@/lib/date";
 import {
@@ -51,7 +69,6 @@ import {
 } from "@/lib/events-v2";
 
 type OriginFilter = "all" | "student" | "community";
-type TagFilter = "Todos" | EventTag;
 type ThumbnailChoice = ThumbnailPresetId | "custom";
 
 type BrowserModelContext = {
@@ -98,7 +115,14 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
   const [boardLoading, setBoardLoading] = useState(true);
   const [boardUnavailable, setBoardUnavailable] = useState(false);
   const [origin, setOrigin] = useState<OriginFilter>("all");
-  const [activeTag, setActiveTag] = useState<TagFilter>("Todos");
+  const [activeTags, setActiveTags] = useState<EventTag[]>([]);
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [draftOrigin, setDraftOrigin] = useState<OriginFilter>("all");
+  const [draftTags, setDraftTags] = useState<EventTag[]>([]);
+  const [draftDateFrom, setDraftDateFrom] = useState("");
+  const [draftDateTo, setDraftDateTo] = useState("");
   const [query, setQuery] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -143,7 +167,12 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
     const foldedQuery = fold(query.trim());
     return allEvents.filter((event) => {
       if (origin !== "all" && event.origin !== origin) return false;
-      if (activeTag !== "Todos" && event.genre !== activeTag && !event.tags.includes(activeTag)) return false;
+      if (
+        activeTags.length > 0
+        && !activeTags.some((tag) => event.genre === tag || event.tags.includes(tag))
+      ) return false;
+      if (dateFrom && event.date < dateFrom) return false;
+      if (dateTo && event.date > dateTo) return false;
       if (!foldedQuery) return true;
       return fold([
         event.title,
@@ -154,7 +183,7 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
         ...event.tags,
       ].join(" ")).includes(foldedQuery);
     });
-  }, [activeTag, allEvents, origin, query]);
+  }, [activeTags, allEvents, dateFrom, dateTo, origin, query]);
 
   useEffect(() => {
     const context = (document as ModelContextDocument).modelContext;
@@ -166,7 +195,7 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
         {
           name: "list_upcoming_student_gigs",
           title: "Consultar próximos bolos",
-          description: "Devuelve los próximos bolos del Gig Board en orden cronológico, sin recomendaciones algorítmicas.",
+          description: "Devuelve las próximas actuaciones del CSMV Notice Board en orden cronológico.",
           inputSchema: { type: "object", properties: {}, additionalProperties: false },
           annotations: { readOnlyHint: true, untrustedContentHint: true },
           execute: () => ({
@@ -270,8 +299,45 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
 
   function resetFilters() {
     setOrigin("all");
-    setActiveTag("Todos");
+    setActiveTags([]);
+    setDateFrom("");
+    setDateTo("");
     setQuery("");
+  }
+
+  function openFilters(open: boolean) {
+    setFilterOpen(open);
+    if (open) {
+      setDraftOrigin(origin);
+      setDraftTags(activeTags);
+      setDraftDateFrom(dateFrom);
+      setDraftDateTo(dateTo);
+    }
+  }
+
+  function toggleDraftTag(tag: EventTag, checked: boolean) {
+    setDraftTags((current) => checked
+      ? Array.from(new Set([...current, tag]))
+      : current.filter((item) => item !== tag));
+  }
+
+  function clearDraftFilters() {
+    setDraftOrigin("all");
+    setDraftTags([]);
+    setDraftDateFrom("");
+    setDraftDateTo("");
+  }
+
+  function applyFilters() {
+    if (draftDateFrom && draftDateTo && draftDateFrom > draftDateTo) {
+      toast.error("La fecha final debe ser posterior a la fecha inicial.");
+      return;
+    }
+    setOrigin(draftOrigin);
+    setActiveTags(draftTags);
+    setDateFrom(draftDateFrom);
+    setDateTo(draftDateTo);
+    setFilterOpen(false);
   }
 
   function changeDialog(open: boolean) {
@@ -279,10 +345,14 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
     if (!open) window.setTimeout(() => setSubmitted(false), 150);
   }
 
-  const nextEvent = visibleEvents[0];
-  const remainingEvents = visibleEvents.slice(1);
+  const nextDate = visibleEvents[0]?.date;
+  const nextEvents = nextDate ? visibleEvents.filter((event) => event.date === nextDate) : [];
+  const remainingEvents = nextDate ? visibleEvents.filter((event) => event.date !== nextDate) : [];
+  const activeFilterCount = (origin === "all" ? 0 : 1) + activeTags.length + (dateFrom ? 1 : 0) + (dateTo ? 1 : 0);
+  const invalidDraftRange = Boolean(draftDateFrom && draftDateTo && draftDateFrom > draftDateTo);
 
   return (
+    <>
     <Dialog open={dialogOpen} onOpenChange={changeDialog}>
       <div className="min-h-screen bg-[#fff8e8] text-[#0a0a0a]">
         <SiteHeader />
@@ -290,8 +360,8 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
         <section className="board-grid border-b-2 border-black">
           <div className="mx-auto grid max-w-[1240px] gap-7 px-4 py-8 sm:px-7 lg:grid-cols-[1fr_360px] lg:items-center lg:px-10 lg:py-10">
             <div>
-              <p className="mb-4 inline-flex -rotate-1 items-center gap-2 border-2 border-black bg-[#b9f227] px-3 py-1.5 text-xs font-black uppercase tracking-[0.12em] poster-shadow-sm">
-                <Sparkles aria-hidden="true" className="size-4" /> De estudiantes para estudiantes
+              <p className="mb-4 inline-flex -rotate-1 items-center border-2 border-black bg-[#b9f227] px-3 py-1.5 text-xs font-black uppercase tracking-[0.12em] poster-shadow-sm">
+                Agenda y tablón del alumnado
               </p>
               <h1 className="max-w-4xl text-[clamp(2.35rem,6vw,5.2rem)] font-black uppercase leading-[0.88] tracking-[-0.065em]">
                 Tu próximo escenario está <span className="text-[#4f6dff]">fuera del aula.</span>
@@ -303,7 +373,7 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
 
             <div id="proponer" className="poster-shadow border-2 border-black bg-[#f5bd24] p-6 lg:rotate-1">
               <p className="text-xs font-black uppercase tracking-[0.14em]">¿Tienes fecha?</p>
-              <h2 className="mt-2 text-3xl font-black uppercase leading-[0.95] tracking-[-0.045em]">Pega tu cartel en el board.</h2>
+              <h2 className="mt-2 text-3xl font-black uppercase leading-[0.95] tracking-[-0.045em]">Pega tu cartel en la escena.</h2>
               <p className="mt-4 text-sm font-semibold leading-6">Tú lo envías. El equipo de revisión comprueba que todo esté bien antes de publicarlo.</p>
               <DialogTrigger asChild>
                 <Button className="mt-5 min-h-12 w-full border-2 border-black bg-black text-sm font-black uppercase tracking-[0.06em] text-white hover:bg-[#4f6dff]">
@@ -314,51 +384,46 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
           </div>
         </section>
 
-        <main id="gig-board" className="mx-auto max-w-[1240px] px-4 py-9 sm:px-7 lg:px-10 lg:py-12">
+        <main id="actuaciones" className="mx-auto max-w-[1240px] px-4 py-9 sm:px-7 lg:px-10 lg:py-12">
           <div className="grid gap-6 border-b-2 border-black pb-7 lg:grid-cols-[1fr_minmax(320px,520px)] lg:items-end">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.16em] text-[#7c4d00]">Ordenado por fecha · sin algoritmo</p>
-              <h2 className="mt-1 text-4xl font-black uppercase tracking-[-0.055em] sm:text-6xl">Gig Board</h2>
+              <p className="text-xs font-black uppercase tracking-[0.16em] text-[#7c4d00]">Agenda abierta de València</p>
+              <h2 className="mt-1 text-4xl font-black uppercase tracking-[-0.055em] sm:text-6xl">Próximas actuaciones</h2>
             </div>
-            <div className="relative">
-              <Label className="sr-only" htmlFor="event-search">Buscar bolos</Label>
-              <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2" />
-              <Input
-                id="event-search"
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Busca artista, sala, ciudad o etiqueta…"
-                className="h-13 border-2 border-black bg-white pl-12 text-base font-semibold shadow-none focus-visible:ring-[#4f6dff]"
-              />
+            <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <div className="relative">
+                <Label className="sr-only" htmlFor="event-search">Buscar actuaciones</Label>
+                <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2" />
+                <Input
+                  id="event-search"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Busca artista, sala, ciudad o etiqueta…"
+                  className="h-13 border-2 border-black bg-white pl-12 text-base font-semibold shadow-none focus-visible:ring-[#4f6dff]"
+                />
+              </div>
+              <Button type="button" onClick={() => openFilters(true)} className="h-13 border-2 border-black bg-[#f5bd24] px-5 font-black uppercase text-black hover:bg-[#b9f227]">
+                <SlidersHorizontal aria-hidden="true" /> Filtros
+                {activeFilterCount > 0 ? (
+                  <span className="grid size-6 place-items-center bg-black text-xs text-white" aria-label={`${activeFilterCount} filtros activos`}>
+                    {activeFilterCount}
+                  </span>
+                ) : null}
+              </Button>
             </div>
           </div>
 
-          <div className="mt-5 flex flex-col gap-5">
-            <Tabs value={origin} onValueChange={(value) => setOrigin(value as OriginFilter)}>
-              <TabsList className="h-auto w-full justify-start gap-1 overflow-x-auto bg-transparent p-0" aria-label="Filtrar por procedencia">
-                <TabsTrigger className="min-h-11 shrink-0 border-2 border-black px-4 font-black uppercase data-[state=active]:bg-black data-[state=active]:text-white" value="all">Todo</TabsTrigger>
-                <TabsTrigger className="min-h-11 shrink-0 border-2 border-black px-4 font-black uppercase data-[state=active]:bg-[#4f6dff] data-[state=active]:text-white" value="student">Bolos de estudiantes</TabsTrigger>
-                <TabsTrigger className="min-h-11 shrink-0 border-2 border-black px-4 font-black uppercase data-[state=active]:bg-[#f5bd24] data-[state=active]:text-black" value="community">Radar local</TabsTrigger>
-              </TabsList>
-            </Tabs>
-
-            <div className="flex flex-wrap gap-2" aria-label="Filtrar por etiqueta">
-              {(["Todos", ...tagOptions] as TagFilter[]).map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  aria-pressed={activeTag === tag}
-                  onClick={() => setActiveTag(tag)}
-                  className={`min-h-9 border-2 border-black px-3 text-xs font-black uppercase tracking-[0.04em] transition-transform hover:-translate-y-0.5 ${
-                    activeTag === tag ? "bg-[#ff5b72] text-black poster-shadow-sm" : "bg-white"
-                  }`}
-                >
-                  {tag}
-                </button>
-              ))}
+          {activeFilterCount > 0 ? (
+            <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-black uppercase" aria-label="Filtros aplicados">
+              <span className="mr-1 text-black/50">Mostrando:</span>
+              {origin !== "all" ? <span className="border-2 border-black bg-[#f5bd24] px-3 py-1.5">{origin === "student" ? "Estudiantes" : "Radar local"}</span> : null}
+              {activeTags.map((tag) => <span key={tag} className="border-2 border-black bg-[#ff5b72] px-3 py-1.5">{tag}</span>)}
+              {dateFrom ? <span className="border-2 border-black bg-white px-3 py-1.5">Desde {formatShortDate(dateFrom)}</span> : null}
+              {dateTo ? <span className="border-2 border-black bg-white px-3 py-1.5">Hasta {formatShortDate(dateTo)}</span> : null}
+              <Button type="button" variant="ghost" size="sm" className="font-black uppercase underline underline-offset-4" onClick={resetFilters}>Limpiar</Button>
             </div>
-          </div>
+          ) : null}
 
           {boardUnavailable ? (
             <div className="mt-7 border-2 border-black bg-[#f5bd24] px-5 py-4 text-sm font-semibold">
@@ -368,11 +433,11 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
 
           {boardLoading ? (
             <div className="mt-8 grid min-h-80 place-items-center border-2 border-black bg-white" role="status">
-              <span className="inline-flex items-center gap-3 font-bold"><Loader2 aria-hidden="true" className="animate-spin" /> Montando el board…</span>
+              <span className="inline-flex items-center gap-3 font-bold"><Loader2 aria-hidden="true" className="animate-spin" /> Cargando actuaciones…</span>
             </div>
-          ) : nextEvent ? (
+          ) : nextEvents.length ? (
             <>
-              <NextGig event={nextEvent} />
+              <NextGigCarousel events={nextEvents} />
               {remainingEvents.length ? (
                 <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {remainingEvents.map((event, index) => (
@@ -407,11 +472,13 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
           </section>
         </main>
 
-        <footer className="mt-10 border-t-2 border-black bg-black text-white">
+        <OpportunityBoard />
+
+        <footer className="border-t-2 border-black bg-black text-white">
           <div className="mx-auto flex max-w-[1240px] flex-col gap-5 px-4 py-8 sm:px-7 md:flex-row md:items-center md:justify-between lg:px-10">
             <div>
-              <p className="text-lg font-black uppercase tracking-[-0.03em]">Gig Board València</p>
-              <p className="mt-1 text-sm text-white/55">Carteles, fechas y ruido. De estudiantes para estudiantes.</p>
+              <p className="text-lg font-black uppercase tracking-[-0.03em]">CSMV Notice Board</p>
+              <p className="mt-1 text-sm text-white/55">Actuaciones y oportunidades hechas por el alumnado.</p>
             </div>
             <a className="text-xs font-bold uppercase tracking-[0.08em] text-white/45 hover:text-[#f5bd24]" href="/revision">Acceso de revisión</a>
           </div>
@@ -425,11 +492,11 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
             <DialogHeader className="mt-6 text-center sm:text-center">
               <DialogTitle className="text-3xl font-black uppercase tracking-[-0.045em]">¡Ya está en la cola!</DialogTitle>
               <DialogDescription className="mx-auto mt-2 max-w-lg text-base leading-7 text-black/65">
-                Revisaremos que la información y el cartel sean apropiados. Cuando se apruebe, aparecerá en el Gig Board por orden de fecha.
+                Revisaremos que la información y el cartel sean apropiados. Cuando se apruebe, aparecerá en Próximas actuaciones por orden de fecha.
               </DialogDescription>
             </DialogHeader>
             <DialogClose asChild>
-              <Button className="mt-7 h-12 border-2 border-black bg-black px-7 font-black uppercase text-white">Volver al board</Button>
+              <Button className="mt-7 h-12 border-2 border-black bg-black px-7 font-black uppercase text-white">Volver a la cartelera</Button>
             </DialogClose>
           </div>
         ) : (
@@ -533,13 +600,157 @@ export function EventsPortal({ initialEvents }: { initialEvents: EventItem[] }) 
         )}
       </DialogContent>
     </Dialog>
+
+      <Sheet open={filterOpen} onOpenChange={openFilters}>
+      <SheetContent side="right" className="flex w-full flex-col gap-0 border-l-2 border-black p-0 sm:max-w-lg">
+        <SheetHeader className="border-b-2 border-black bg-black px-6 py-7 text-left text-white">
+          <SheetTitle className="text-3xl font-black uppercase tracking-[-0.045em] text-white">Filtrar actuaciones</SheetTitle>
+          <SheetDescription className="text-white/65">Elige procedencia, estilos y un intervalo de fechas.</SheetDescription>
+        </SheetHeader>
+
+        <div className="flex-1 space-y-7 overflow-y-auto px-6 py-7">
+          <fieldset>
+            <legend className="text-sm font-black uppercase tracking-[0.08em]">Procedencia</legend>
+            <RadioGroup value={draftOrigin} onValueChange={(value) => setDraftOrigin(value as OriginFilter)} className="mt-3 grid gap-2">
+              {([
+                ["all", "Todo"],
+                ["student", "Bolos de estudiantes"],
+                ["community", "Radar local"],
+              ] as const).map(([value, label]) => (
+                <label key={value} className={`flex min-h-12 cursor-pointer items-center gap-3 border-2 border-black px-4 font-bold ${draftOrigin === value ? "bg-[#f5bd24]" : "bg-white"}`}>
+                  <RadioGroupItem value={value} className="border-black" /> {label}
+                </label>
+              ))}
+            </RadioGroup>
+          </fieldset>
+
+          <fieldset>
+            <legend className="text-sm font-black uppercase tracking-[0.08em]">Fecha</legend>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <Field label="Desde" htmlFor="filter-date-from">
+                <Input id="filter-date-from" type="date" min={today} value={draftDateFrom} onChange={(event) => setDraftDateFrom(event.target.value)} className="border-2 border-black bg-white" />
+              </Field>
+              <Field label="Hasta" htmlFor="filter-date-to">
+                <Input id="filter-date-to" type="date" min={draftDateFrom || today} value={draftDateTo} onChange={(event) => setDraftDateTo(event.target.value)} className="border-2 border-black bg-white" />
+              </Field>
+            </div>
+            {invalidDraftRange ? <p className="mt-2 text-sm font-bold text-[#b4233b]" role="alert">La fecha final debe ser posterior a la inicial.</p> : null}
+          </fieldset>
+
+          <fieldset>
+            <legend className="text-sm font-black uppercase tracking-[0.08em]">Etiquetas</legend>
+            <p className="mt-1 text-sm text-black/55">Puedes elegir varias.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {tagOptions.map((tag) => {
+                const checked = draftTags.includes(tag);
+                return (
+                  <label key={tag} className={`flex min-h-11 cursor-pointer items-center gap-2 border-2 border-black px-3 text-sm font-bold ${checked ? "bg-[#ff5b72]" : "bg-white"}`}>
+                    <Checkbox checked={checked} onCheckedChange={(value) => toggleDraftTag(tag, value === true)} className="border-black" />
+                    {tag}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        </div>
+
+        <SheetFooter className="grid grid-cols-2 gap-3 border-t-2 border-black bg-[#fff8e8] px-6 py-5 sm:grid-cols-2">
+          <Button type="button" variant="outline" className="border-2 border-black bg-white font-black uppercase" onClick={clearDraftFilters}>Limpiar</Button>
+          <Button type="button" disabled={invalidDraftRange} className="border-2 border-black bg-black font-black uppercase text-white hover:bg-[#4f6dff]" onClick={applyFilters}>Ver resultados</Button>
+        </SheetFooter>
+      </SheetContent>
+      </Sheet>
+    </>
   );
 }
 
-function NextGig({ event }: { event: EventItem }) {
+function NextGigCarousel({ events }: { events: EventItem[] }) {
+  const [api, setApi] = useState<CarouselApi>();
+  const [selected, setSelected] = useState(0);
+  const [manualPaused, setManualPaused] = useState(false);
+  const [pointerPaused, setPointerPaused] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const multiple = events.length > 1;
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!api) return;
+    const update = () => setSelected(api.selectedScrollSnap());
+    update();
+    api.on("select", update);
+    api.on("reInit", update);
+    return () => {
+      api.off("select", update);
+      api.off("reInit", update);
+    };
+  }, [api]);
+
+  useEffect(() => {
+    if (!api || !multiple || manualPaused || pointerPaused || focusPaused || reducedMotion) return;
+    const timer = window.setInterval(() => api.scrollNext(), 6500);
+    return () => window.clearInterval(timer);
+  }, [api, focusPaused, manualPaused, multiple, pointerPaused, reducedMotion]);
+
+  if (!multiple) return <NextGig event={events[0]} className="mt-9" />;
+
+  function step(direction: "previous" | "next") {
+    setManualPaused(true);
+    if (direction === "previous") api?.scrollPrev();
+    else api?.scrollNext();
+  }
+
+  return (
+    <section
+      className="mt-9"
+      aria-label="Actuaciones del próximo día"
+      onMouseEnter={() => setPointerPaused(true)}
+      onMouseLeave={() => setPointerPaused(false)}
+      onFocusCapture={() => setFocusPaused(true)}
+      onBlurCapture={(event) => {
+        if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setFocusPaused(false);
+      }}
+    >
+      <Carousel setApi={setApi} opts={{ loop: true }}>
+        <CarouselContent className="-ml-0" aria-live="off">
+          {events.map((event, index) => (
+            <CarouselItem key={event.id} className="pl-0" aria-label={`${index + 1} de ${events.length}`}>
+              <NextGig event={event} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-2 border-black bg-white p-3 poster-shadow-sm">
+        <p className="text-xs font-black uppercase tracking-[0.08em]" aria-live="polite">El próximo · {selected + 1} de {events.length}</p>
+        <div className="flex items-center gap-2">
+          <Button type="button" size="icon" variant="outline" className="border-2 border-black" onClick={() => step("previous")} aria-label="Actuación anterior">
+            <ChevronLeft aria-hidden="true" />
+          </Button>
+          <Button type="button" variant="outline" className="border-2 border-black px-3 text-xs font-black uppercase" onClick={() => setManualPaused((paused) => !paused)}>
+            {manualPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+            {manualPaused ? "Reanudar" : "Pausar"}
+          </Button>
+          <Button type="button" size="icon" variant="outline" className="border-2 border-black" onClick={() => step("next")} aria-label="Actuación siguiente">
+            <ChevronRight aria-hidden="true" />
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function NextGig({ event, className = "" }: { event: EventItem; className?: string }) {
   const date = new Date(`${event.date}T12:00:00`);
   return (
-    <article className="mt-9 grid overflow-hidden border-2 border-black bg-[#f5bd24] poster-shadow lg:grid-cols-[minmax(280px,0.75fr)_1fr]">
+    <article className={`${className} grid overflow-hidden border-2 border-black bg-[#f5bd24] poster-shadow lg:grid-cols-[minmax(280px,0.75fr)_1fr]`}>
       <div className="relative min-h-72 border-b-2 border-black lg:border-b-0 lg:border-r-2">
         <img src={event.thumbnailUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <span className="absolute left-4 top-4 -rotate-2 border-2 border-black bg-[#b9f227] px-3 py-2 text-xs font-black uppercase tracking-[0.1em] poster-shadow-sm">El próximo</span>
@@ -618,4 +829,8 @@ function Field({ label, htmlFor, className = "", children }: { label: string; ht
       {children}
     </div>
   );
+}
+
+function formatShortDate(date: string) {
+  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short" }).format(new Date(`${date}T12:00:00`));
 }

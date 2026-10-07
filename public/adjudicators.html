@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>CSMV Notice Board | Datos de la encuesta</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      @font-face { font-family: Poppins; src: url("/fonts/poppins-400.ttf"); font-weight: 400; }
+      @font-face { font-family: Poppins; src: url("/fonts/poppins-700.ttf"); font-weight: 700; }
+      @font-face { font-family: Poppins; src: url("/fonts/poppins-900.ttf"); font-weight: 900; }
+      :root { color-scheme: light; --ink: #111318; --cream: #fff8e8; --blue: #4f6dff; --lime: #b9f227; --yellow: #f5bd24; }
+      * { box-sizing: border-box; }
+      body { min-width: 320px; margin: 0; background: var(--cream); color: var(--ink); font-family: Poppins, system-ui, sans-serif; }
+      header { border-bottom: 2px solid var(--ink); background: var(--ink); color: white; }
+      header div { display: flex; min-height: 72px; max-width: 1180px; margin: auto; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 20px; }
+      header strong { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; }
+      header a { color: var(--yellow); font-size: .78rem; font-weight: 900; text-decoration: none; text-transform: uppercase; }
+      main { width: min(1120px, calc(100% - 28px)); margin: 42px auto 80px; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 800px; margin-bottom: 10px; font-size: clamp(2.2rem, 7vw, 4.7rem); font-weight: 900; letter-spacing: -.055em; line-height: .95; text-transform: uppercase; }
+      .lead { max-width: 740px; color: #5f6570; line-height: 1.7; }
+      .panel, .card, details, .table-wrap { border: 2px solid var(--ink); background: white; box-shadow: 5px 5px 0 var(--ink); }
+      .panel { max-width: 680px; margin-top: 28px; padding: 24px; }
+      label { display: block; font-size: .82rem; font-weight: 900; text-transform: uppercase; }
+      input { width: 100%; min-height: 50px; margin-top: 8px; border: 2px solid var(--ink); border-radius: 0; padding: 10px 12px; font: inherit; }
+      button { min-height: 46px; border: 2px solid var(--ink); border-radius: 0; background: white; padding: 10px 16px; font: 800 .8rem Poppins, sans-serif; cursor: pointer; text-transform: uppercase; }
+      button.primary { background: var(--yellow); }
+      button.blue { background: var(--blue); color: white; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .error { margin-top: 18px; border: 2px solid #b4233b; background: #ffd6dc; padding: 14px; color: #801a2b; font-weight: 700; }
+      .dashboard { margin-top: 36px; }
+      .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .card { padding: 24px; }
+      .card:nth-child(2) { background: var(--lime); }
+      .metric { display: block; font-size: 3rem; font-weight: 900; line-height: 1; }
+      .card h2 { margin: 8px 0 18px; font-size: 1rem; text-transform: uppercase; }
+      .section { margin-top: 42px; }
+      .section > h2 { font-size: 1.7rem; font-weight: 900; text-transform: uppercase; }
+      details { margin-top: 14px; }
+      summary { cursor: pointer; padding: 18px; font-weight: 900; }
+      pre { max-height: 480px; overflow: auto; margin: 0; border-top: 2px solid var(--ink); background: #111318; padding: 18px; color: white; font-size: .75rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+      .table-wrap { margin-top: 15px; overflow-x: auto; }
+      table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; }
+      th { background: var(--ink); color: white; }
+      th, td { padding: 13px 15px; border-bottom: 1px solid #d7d9df; }
+      .empty { border: 2px dashed #888; background: white; padding: 26px; color: #626977; }
+      [hidden] { display: none !important; }
+      :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+      @media (max-width: 640px) { .metrics { grid-template-columns: 1fr; } .actions button { width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <header><div><strong>CSMV Notice Board</strong><a href="/">Volver a la encuesta</a></div></header>
+    <main>
+      <p>Vista para el equipo de revisión</p>
+      <h1>Datos de la encuesta</h1>
+      <p class="lead">Las respuestas anónimas y los correos de voluntarios se muestran por separado. La clave nunca se incluye en las exportaciones.</p>
+
+      <form class="panel" id="access-form">
+        <label for="review-key">Clave de revisión</label>
+        <input id="review-key" name="review-key" type="password" autocomplete="current-password" required />
+        <div class="actions"><button class="primary" type="submit">Abrir datos</button></div>
+        <p class="error" id="access-error" role="alert" hidden></p>
+      </form>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="actions">
+          <button class="primary" id="refresh" type="button">Actualizar</button>
+          <button id="forget" type="button">Cerrar acceso</button>
+        </div>
+        <div class="metrics">
+          <article class="card"><span class="metric" id="response-count">0</span><h2>Respuestas anónimas</h2><button class="blue" id="export-responses" type="button">Exportar datos brutos</button></article>
+          <article class="card"><span class="metric" id="tester-count">0</span><h2>Voluntarios para pruebas</h2><button id="export-testers" type="button">Exportar correos</button></article>
+        </div>
+        <p class="error" id="dashboard-error" role="alert" hidden></p>
+
+        <section class="section">
+          <h2>Respuestas por identificador</h2>
+          <div id="responses"></div>
+        </section>
+        <section class="section">
+          <h2>Lista separada de voluntarios</h2>
+          <p>Utiliza estos correos únicamente para enviar invitaciones a las pruebas del tablón.</p>
+          <div id="testers"></div>
+        </section>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const KEY_NAME = "csmv-review-key";
+        const form = document.getElementById("access-form");
+        const keyInput = document.getElementById("review-key");
+        const accessError = document.getElementById("access-error");
+        const dashboard = document.getElementById("dashboard");
+        const dashboardError = document.getElementById("dashboard-error");
+        let responses = [];
+        let testers = [];
+
+        async function loadData(key) {
+          accessError.hidden = true;
+          dashboardError.hidden = true;
+          const headers = { authorization: `Bearer ${key}` };
+          const [responseResult, testerResult] = await Promise.all([
+            fetch("/api/survey", { headers, cache: "no-store" }),
+            fetch("/api/survey/testers", { headers, cache: "no-store" }),
+          ]);
+          const responseBody = await responseResult.json();
+          const testerBody = await testerResult.json();
+          if (!responseResult.ok) throw new Error(responseBody.error || "No se han podido cargar las respuestas.");
+          if (!testerResult.ok) throw new Error(testerBody.error || "No se han podido cargar los contactos.");
+          responses = responseBody.responses || [];
+          testers = testerBody.testers || [];
+          sessionStorage.setItem(KEY_NAME, key);
+          render();
+          form.hidden = true;
+          dashboard.hidden = false;
+        }
+
+        function render() {
+          document.getElementById("response-count").textContent = responses.length;
+          document.getElementById("tester-count").textContent = testers.length;
+          const responseRoot = document.getElementById("responses");
+          responseRoot.replaceChildren();
+          if (!responses.length) responseRoot.append(empty("Todavía no hay respuestas."));
+          responses.forEach((response) => {
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = `${response.responseId} | ${formatDate(response.receivedAt)}`;
+            const pre = document.createElement("pre");
+            pre.textContent = JSON.stringify(response, null, 2);
+            details.append(summary, pre);
+            responseRoot.append(details);
+          });
+
+          const testerRoot = document.getElementById("testers");
+          testerRoot.replaceChildren();
+          if (!testers.length) {
+            testerRoot.append(empty("Todavía no hay voluntarios."));
+            return;
+          }
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          const table = document.createElement("table");
+          table.innerHTML = "<thead><tr><th>Correo</th><th>Interés</th><th>Consentimiento</th><th>Actualización</th></tr></thead>";
+          const body = document.createElement("tbody");
+          testers.forEach((tester) => {
+            const row = document.createElement("tr");
+            [tester.email, tester.interest === "yes" ? "Sí" : "Quizá", formatDate(tester.consentAt), formatDate(tester.updatedAt)].forEach((value) => {
+              const cell = document.createElement("td");
+              cell.textContent = value;
+              row.append(cell);
+            });
+            body.append(row);
+          });
+          table.append(body);
+          wrap.append(table);
+          testerRoot.append(wrap);
+        }
+
+        function empty(text) {
+          const node = document.createElement("p");
+          node.className = "empty";
+          node.textContent = text;
+          return node;
+        }
+
+        function formatDate(value) {
+          const date = new Date(value);
+          return Number.isNaN(date.getTime()) ? String(value || "") : date.toLocaleString("es-ES");
+        }
+
+        function safeCsv(value) {
+          const plain = typeof value === "object" && value !== null ? JSON.stringify(value) : String(value ?? "");
+          const safe = /^[=+\-@]/.test(plain) ? `'${plain}` : plain;
+          return `"${safe.replaceAll('"', '""')}"`;
+        }
+
+        function download(filename, rows) {
+          const blob = new Blob([rows.map((row) => row.map(safeCsv).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const anchor = document.createElement("a");
+          anchor.href = url;
+          anchor.download = filename;
+          anchor.click();
+          URL.revokeObjectURL(url);
+        }
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          loadData(keyInput.value).catch((error) => {
+            accessError.textContent = error.message;
+            accessError.hidden = false;
+          });
+        });
+        document.getElementById("refresh").addEventListener("click", () => {
+          loadData(sessionStorage.getItem(KEY_NAME) || "").catch((error) => {
+            dashboardError.textContent = error.message;
+            dashboardError.hidden = false;
+          });
+        });
+        document.getElementById("forget").addEventListener("click", () => {
+          sessionStorage.removeItem(KEY_NAME);
+          keyInput.value = "";
+          dashboard.hidden = true;
+          form.hidden = false;
+          keyInput.focus();
+        });
+        document.getElementById("export-responses").addEventListener("click", () => {
+          const columns = Array.from(new Set(responses.flatMap((item) => Object.keys(item.answers || {})))).sort();
+          download(`csmv-respuestas-${new Date().toISOString().slice(0, 10)}.csv`, [
+            ["response_id", "received_at", ...columns],
+            ...responses.map((item) => [item.responseId, item.receivedAt, ...columns.map((column) => item.answers[column])]),
+          ]);
+        });
+        document.getElementById("export-testers").addEventListener("click", () => {
+          download(`csmv-voluntarios-${new Date().toISOString().slice(0, 10)}.csv`, [
+            ["email", "interest", "consent_at", "updated_at"],
+            ...testers.map((item) => [item.email, item.interest, item.consentAt, item.updatedAt]),
+          ]);
+        });
+
+        const storedKey = sessionStorage.getItem(KEY_NAME);
+        if (storedKey) {
+          keyInput.value = storedKey;
+          loadData(storedKey).catch(() => sessionStorage.removeItem(KEY_NAME));
+        }
+      })();
+    </script>
+  </body>
+</html>

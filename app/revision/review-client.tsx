@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { presetThumbnailUrl } from "@/lib/events-v2";
+import { OpportunityReviewQueue } from "./opportunity-review";
 
 type ReviewStatus = "pending" | "approved" | "rejected";
 type Submission = {
@@ -95,13 +96,13 @@ export function ReviewClient() {
   }
 
   return (
-    <main className="mx-auto max-w-[1240px] px-4 py-9 sm:px-7 lg:px-10 lg:py-12">
+    <main id="event-review" className="mx-auto max-w-[1240px] px-4 py-9 sm:px-7 lg:px-10 lg:py-12">
       <div className="flex flex-col gap-6 border-b-2 border-black pb-7 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="mb-2 text-xs font-black uppercase tracking-[0.16em] text-[#6c4b00]">Equipo de revisión</p>
           <h1 className="text-3xl font-black uppercase tracking-[-0.045em] sm:text-5xl">Cola de carteles</h1>
           <p className="mt-3 max-w-2xl leading-7 text-black/60">
-            Comprueba la información y la imagen. Solo los bolos aprobados aparecen en el Gig Board.
+            Comprueba la información y la imagen. Solo los bolos aprobados aparecen en Próximas actuaciones.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -186,6 +187,7 @@ export function ReviewClient() {
           ))}
         </div>
       )}
+      <OpportunityReviewQueue />
     </main>
   );
 }

@@ -32,15 +32,15 @@ export type EventItem = {
 
 export const thumbnailPresets = [
   { id: "thumb-01", src: "/thumbnails/thumb-01.png", alt: "Guitarra eléctrica y cable" },
-  { id: "thumb-02", src: "/thumbnails/thumb-02.png", alt: "Saxofón bajo luz de club" },
-  { id: "thumb-03", src: "/thumbnails/thumb-03.png", alt: "Instrumentos de cuerda y arco" },
+  { id: "thumb-02", src: "/thumbnails/thumb-02.png", alt: "Saxofón monocromo" },
+  { id: "thumb-03", src: "/thumbnails/thumb-03.png", alt: "Violonchelo y arco" },
   { id: "thumb-04", src: "/thumbnails/thumb-04.png", alt: "Batería vista desde arriba" },
-  { id: "thumb-05", src: "/thumbnails/thumb-05.png", alt: "Micrófono y luces de escenario" },
-  { id: "thumb-06", src: "/thumbnails/thumb-06.png", alt: "Teclas de piano en movimiento" },
+  { id: "thumb-05", src: "/thumbnails/thumb-05.png", alt: "Micrófono de mano" },
+  { id: "thumb-06", src: "/thumbnails/thumb-06.png", alt: "Teclas de piano" },
   { id: "thumb-07", src: "/thumbnails/thumb-07.png", alt: "Sintetizador modular y cables" },
-  { id: "thumb-08", src: "/thumbnails/thumb-08.png", alt: "Instrumentos de viento metal" },
-  { id: "thumb-09", src: "/thumbnails/thumb-09.png", alt: "Guitarra acústica en un escenario pequeño" },
-  { id: "thumb-10", src: "/thumbnails/thumb-10.png", alt: "Collage abstracto de ondas sonoras" },
+  { id: "thumb-08", src: "/thumbnails/thumb-08.png", alt: "Trío de instrumentos de metal" },
+  { id: "thumb-09", src: "/thumbnails/thumb-09.png", alt: "Guitarra acústica y taburete" },
+  { id: "thumb-10", src: "/thumbnails/thumb-10.png", alt: "Onda sonora abstracta" },
 ] as const;
 
 export type ThumbnailPresetId = (typeof thumbnailPresets)[number]["id"];

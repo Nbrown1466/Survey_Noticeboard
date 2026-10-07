@@ -1,4 +1,21 @@
-# Gig Board València
+# CSMV Notice Board
+
+## Survey routes
+
+- `/survey.html` opens the Spanish and Valencian student survey.
+- `/adjudicators` opens the protected raw-data view for adjudicators.
+- Anonymous responses and volunteer emails are stored separately.
+
+## Vercel setup
+
+The repository includes `vercel.json` and Vercel Functions in `/api`. Before collecting real responses on Vercel:
+
+1. Connect a serverless Postgres database, such as Neon, to the Vercel project.
+2. Make sure the project receives `DATABASE_URL` from that integration.
+3. Add a long random `REVIEW_KEY` environment variable and share it only with adjudicators.
+4. Redeploy. The API creates the two survey tables on its first request.
+
+Do not put real database credentials or the review key in Git.
 
 Un tablón cronológico para bolos, recitales, jams y proyectos musicales de estudiantes. Las propuestas pasan por revisión antes de aparecer en la página pública.
 
@@ -60,7 +77,7 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 - `vite.config.ts` simulates declared bindings for local development
 - `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
 - `db/schema.ts` starts intentionally empty
-- `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings—update these declarations if binding names change
+- `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings. Update these declarations if binding names change.
 - `examples/d1/` contains an optional D1 example surface
 - `drizzle.config.ts` supports local migration generation when needed
 
