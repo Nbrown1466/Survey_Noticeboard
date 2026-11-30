@@ -1,32 +1,29 @@
-# Agenda
+# Agenda CSMV
 
-Student gig listings and musicians' board for CSMV, plus the student survey. Runs on Vercel as a Next.js app.
+I made this site for students at my conservatory to find gigs, paid work and people to play with. The homepage lists upcoming performances in València. The musicians’ board is where you can look for work, find someone for a project or post your own listing.
 
-## Routes
+## Pages
 
-- `/` – Agenda: upcoming student gigs and the "Tablón de músicos".
-- `/revision` – review area (approve gigs/ads, see survey data). Protected by `REVIEW_KEY`.
-- `/encuesta` (or `/survey.html`) – the Spanish/Valencian student survey.
-- `/adjudicators` – raw survey data for adjudicators. Protected by `REVIEW_KEY`.
+- `/` — Upcoming performances and the musicians’ board.
+- `/revision` — Private page for reviewing submissions and viewing survey responses.
+- `/encuesta` — Student survey in Spanish and Valencian. It’s also available at `/survey.html`.
+- `/adjudicators` — Private page for viewing raw survey responses.
 
-## Vercel setup
-
-1. **Storage → Create Database → Neon**, connect it to this project (adds `DATABASE_URL`).
-2. **Storage → Create → Blob**, connect it to this project (adds `BLOB_READ_WRITE_TOKEN`; needed for custom poster uploads).
-3. **Settings → Environment Variables**: add `REVIEW_KEY` (a long random password).
-4. Redeploy. All tables are created automatically on first use.
-
-Never commit real database credentials or the review key.
-
-## Local development
+## Run it locally
 
 ```sh
 npm install
 cp .env.example .env.local
 ```
 
-Set your local values in `.env.local`, then start the app.
+Fill in `.env.local` with your database URL, Blob token and review key. Then run:
 
 ```sh
 npm run dev
 ```
+
+## Deploy on Vercel
+
+The site runs on Next.js. Connect a Neon database for `DATABASE_URL` and a Vercel Blob store for `BLOB_READ_WRITE_TOKEN`. Blob is used for poster uploads. Set a long, random `REVIEW_KEY` for the private pages, then redeploy. The database tables are created on first use.
+
+Keep `.env.local` and real credentials out of Git.
