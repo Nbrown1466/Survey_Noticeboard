@@ -20,8 +20,13 @@ Never commit real database credentials or the review key.
 
 ## Local development
 
-```
+```sh
 npm install
-cp .env.example .env.local   # fill in real values
+cp .env.example .env.local
+```
+
+Set your local values in `.env.local`, then start the app.
+
+```sh
 npm run dev
 ```
